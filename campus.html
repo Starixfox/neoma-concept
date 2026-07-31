@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus &amp; vie étudiante · Concept NEOMA Business School</title>
+<meta name="description" content="Aperçu de concept, non affilié : la page campus et vie étudiante du nouveau site de NEOMA Business School, imaginée par Midnight Space pour le marché de création du site (TED 492932-2026).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23562C80'/%3E%3Cpath d='M11 21V11l10 10V11' stroke='%234EC0EF' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Fraunces:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2f2f2f; --ink-74:rgba(47,47,47,.76); --ink-56:rgba(47,47,47,.60);
+  --paper:#ffffff; --ice:#f2f2f2; --surface:#ffffff;
+  --navy:#562c80; --deep:#310b48; --abyss:#230830;
+  --cyan:#4ec0ef; --act:#7a5c9f; --act-deep:#310b48;
+  --deep-ink:#f1ecf6; --deep-ink-70:rgba(241,236,246,.78);
+  --cyan-hover:#7cd3f2;
+  --radius:999px; --container:1180px;
+  --ease:cubic-bezier(0.625,0.05,0,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Open Sans",-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--navy);color:#fff}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 24px}
+.disp{font-family:"Fraunces",serif;font-weight:600;letter-spacing:-0.01em;line-height:1.08}
+.t-hero{font-size:clamp(2.4rem,5vw,3.8rem);font-weight:600;letter-spacing:-0.018em}
+.t-display{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+.t-lead{font-size:clamp(1.06rem,1.5vw,1.24rem);color:var(--ink-74);line-height:1.55}
+.t-eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--act)}
+.skip-link{position:absolute;left:1rem;top:-4rem;z-index:200;background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:6px;transition:top .2s;text-decoration:none;font-weight:600}
+.skip-link:focus{top:1rem}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px;border-radius:2px}
+.concept-note{background:var(--abyss);color:var(--deep-ink-70);text-align:center;font-size:.8rem;padding:.45rem 1rem}
+.concept-note a{color:var(--deep-ink)}
+.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid rgba(47,47,47,.1)}
+.nav-inner{display:flex;align-items:center;gap:1.5rem;height:72px;max-width:var(--container);margin:0 auto;padding:0 24px}
+.brand{display:flex;align-items:center;text-decoration:none;margin-right:auto}
+.brand img{display:block;height:40px;width:auto}
+.nav-links{display:flex;gap:1.3rem;list-style:none}
+.nav-links>li{display:flex;align-items:center}
+.nav-links a{color:var(--ink-74);text-decoration:none;font-size:.93rem;font-weight:600;transition:color .2s}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--ink)}
+.nav-links>li>a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--act)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:var(--radius);text-decoration:none;font-weight:700;border:none;cursor:pointer;font-family:"Open Sans",sans-serif;transition:transform .18s var(--ease),background .25s,color .25s;white-space:nowrap}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--navy);color:#fff;padding:.7rem 1.5rem;font-size:.94rem}
+.btn-primary:hover{background:var(--act-deep)}
+.btn-lg{padding:.95rem 2rem;font-size:1.02rem}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:.5rem}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;transition:.3s var(--ease)}
+section{scroll-margin-top:88px}
+.pad{padding:6rem 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:2.8rem}
+.sec-head .t-lead{max-width:32em}
+.demo-note{display:inline-block;background:var(--ice);border-radius:8px;padding:.5rem .9rem;font-size:.8rem;color:var(--ink-56);margin-top:1.2rem}
+
+/* hero */
+.hero{background:var(--deep);color:#fff;padding:6.5rem 0 4.5rem}
+.hero .t-eyebrow{color:var(--cyan)}
+.hero h1{color:#fff;max-width:24ch;margin:.9rem 0 1.4rem}
+.hero p{color:rgba(241,236,246,.88);max-width:40em;font-size:clamp(1.02rem,1.4vw,1.18rem)}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin-top:2rem}
+.hero-tags li{border:1px solid rgba(255,255,255,.32);border-radius:var(--radius);padding:.4rem 1rem;font-size:.85rem;color:var(--deep-ink)}
+
+/* proof strip */
+.proof{border-top:1px solid rgba(47,47,47,.12);border-bottom:1px solid rgba(47,47,47,.12);background:var(--ice)}
+.proof-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;padding:2.1rem 24px;max-width:var(--container);margin:0 auto}
+.proof b{font-family:"Fraunces",serif;font-size:2.1rem;font-weight:600;letter-spacing:-0.02em;display:block;line-height:1.05}
+.proof span{font-size:.88rem;color:var(--ink-56)}
+.proof-foot{max-width:var(--container);margin:0 auto;padding:0 24px}
+
+/* campus bands */
+.campus-band{display:grid;grid-template-columns:1.05fr 1fr;gap:3rem;align-items:center;padding:2.6rem 0;border-top:1px solid rgba(47,47,47,.12)}
+.campus-band:last-of-type{border-bottom:1px solid rgba(47,47,47,.12)}
+.campus-band.rev .band-media{order:2}
+.band-media{border-radius:14px;overflow:hidden;background:var(--ice)}
+.band-media img{display:block;width:100%;height:auto}
+.band-media figcaption{font-size:.78rem;color:var(--ink-56);margin-top:.6rem;line-height:1.4}
+.band-text h3{font-family:"Fraunces",serif;font-weight:600;font-size:2.3rem;letter-spacing:-0.01em;margin-bottom:.7rem}
+.band-text .band-kicker{font-size:.94rem;color:var(--ink-74);margin-bottom:1rem}
+.band-text ul{list-style:none;display:grid;gap:.55rem}
+.band-text li{font-size:.95rem;color:var(--ink-74);padding-left:1.2rem;position:relative}
+.band-text li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--act)}
+
+/* deep band feature */
+.deep-band{background:var(--deep);color:var(--deep-ink)}
+.deep-band .t-eyebrow{color:var(--cyan)}
+.deep-band h2,.deep-band h3{color:#fff}
+.deep-band p{color:var(--deep-ink-70)}
+.lab-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:center}
+.stat-figure{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(3.2rem,8vw,5.2rem);letter-spacing:-0.02em;color:#fff;line-height:1}
+.stat-figure+span{display:block;font-size:.92rem;color:var(--deep-ink-70);margin-top:.4rem}
+
+/* two-column approach list */
+.approach{display:grid;grid-template-columns:1fr 1fr;gap:0 4rem}
+.approach ul{list-style:none}
+.approach li{padding:1rem 0 1rem 1.8rem;border-top:1px solid rgba(47,47,47,.12);position:relative;color:var(--ink-74)}
+.approach li::before{content:"";position:absolute;left:0;top:1.45rem;width:9px;height:9px;border-radius:50%;background:var(--act)}
+.approach h4{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-56);margin-bottom:.6rem}
+
+.cyan-band{background:var(--navy);color:#fff;text-align:center}
+.cyan-band h2{color:#fff;max-width:28ch;margin:0 auto}
+.cyan-band p{color:rgba(255,255,255,.9);max-width:36em;margin:1.2rem auto 0}
+.cyan-band .btn{background:var(--cyan);color:var(--deep);margin-top:2rem}
+.cyan-band .btn:hover{background:var(--cyan-hover)}
+
+footer{background:var(--abyss);color:var(--deep-ink-70);padding:3.6rem 0 2.6rem;font-size:.92rem}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;max-width:var(--container);margin:0 auto;padding:0 24px}
+footer h4{color:#fff;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.9rem}
+footer a{color:var(--deep-ink-70)}
+footer a:hover{color:#fff}
+footer ul{list-style:none;display:grid;gap:.5rem}
+.foot-legal{max-width:var(--container);margin:2.6rem auto 0;padding:1.4rem 24px 0;border-top:1px solid rgba(241,236,246,.14);font-size:.8rem;color:rgba(241,236,246,.5)}
+.foot-legal a{color:rgba(241,236,246,.7)}
+
+.motion .rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.motion .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.rv{opacity:1 !important;transform:none !important}}
+
+@media (max-width:960px){
+  .campus-band{grid-template-columns:1fr;gap:1.2rem}
+  .campus-band.rev .band-media{order:0}
+  .lab-grid{grid-template-columns:1fr;gap:2rem}
+  .approach{grid-template-columns:1fr}
+  .proof-inner{grid-template-columns:repeat(2,1fr)}
+  footer .cols{grid-template-columns:1fr 1fr}
+  .nav-links{position:fixed;inset:72px 0 auto 0;background:var(--paper);flex-direction:column;gap:0;padding:.6rem 0 1rem;border-bottom:1px solid rgba(47,47,47,.12);transform:translateY(-120vh);transition:transform .35s var(--ease);z-index:99}
+  .nav-links.open{transform:none}
+  .nav-links a{display:block;padding:.8rem 24px;font-size:1.05rem}
+  .nav-toggle{display:block}
+  .nav .btn-primary{display:none}
+}
+@media (max-width:560px){.pad{padding:4.2rem 0}.hero{padding:4.5rem 0 3.5rem}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+<div class="concept-note">Concept non affilié préparé pour le marché de création du nouveau site de NEOMA Business School par Midnight Space. Ceci n'est pas le site officiel de NEOMA.</div>
+
+<nav class="nav" aria-label="Navigation principale">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="Concept NEOMA Business School, accueil">
+      <img src="assets/neoma-logo.svg" alt="Logo NEOMA Business School" width="109" height="40">
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="programmes.html">Programmes</a></li>
+      <li><a href="campus.html" aria-current="page">Campus</a></li>
+      <li><a href="approche.html">Approche</a></li>
+      <li><a href="credits.html">Crédits</a></li>
+    </ul>
+    <a class="btn btn-primary" href="programmes.html">Découvrir les programmes</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="hero">
+  <div class="wrap">
+    <p class="t-eyebrow rv">Campus &amp; vie étudiante</p>
+    <h1 class="disp t-hero rv">Reims, Rouen, Paris. La scène de l'école.</h1>
+    <p class="rv">NEOMA Business School forme ses étudiants sur trois campus en France, complétés par un campus entièrement virtuel. Ce concept propose une manière sobre et photographique de donner à voir cette réalité multisite, sans effet superflu ni promesse non vérifiée.</p>
+    <ul class="hero-tags rv">
+      <li>Reims</li>
+      <li>Rouen</li>
+      <li>Paris</li>
+      <li>Campus virtuel</li>
+    </ul>
+  </div>
+</header>
+
+<div class="proof" role="group" aria-label="Indicateurs de vie étudiante">
+  <div class="proof-inner">
+    <div class="rv"><b>3</b><span>campus en France : Reims, Rouen, Paris</span></div>
+    <div class="rv"><b>97</b><span>associations et clubs étudiants</span></div>
+    <div class="rv"><b>2 400</b><span>étudiants mobilisés dans la vie associative</span></div>
+    <div class="rv"><b>500</b><span>événements organisés chaque année</span></div>
+  </div>
+  <p class="demo-note rv proof-foot">Le campus virtuel n'entre pas dans ces quatre chiffres : il s'ajoute aux trois implantations françaises.</p>
+</div>
+
+<section class="pad" aria-labelledby="campus-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="t-eyebrow rv">Nos campus</p>
+        <h2 class="disp t-display rv" id="campus-h">Trois campus, chacun sa physionomie.</h2>
+      </div>
+      <p class="t-lead rv">Le contenu ci-dessous se limite strictement à ce que confirment les sources consultées le 31 juillet 2026 : au-delà, l'école préférera toujours la précision à l'effet.</p>
+    </div>
+
+    <div class="campus-band rv">
+      <figure class="band-media">
+        <img src="assets/campus-life-group-steps.webp" alt="Groupe d'étudiants sur des marches, signalétique NEOMA Business School visible en arrière-plan" width="640" height="240" loading="lazy">
+        <figcaption>Photographie institutionnelle NEOMA Business School, actuellement publiée sur la page Startup Lab du site existant. Crédit : NEOMA Business School.</figcaption>
+      </figure>
+      <div class="band-text">
+        <h3>Reims</h3>
+        <p class="band-kicker">Adresse de l'établissement enregistrée dans l'avis de marché : 59 rue Pierre Taittinger, 51100 Reims.</p>
+        <ul>
+          <li>Global BBA, années 1 et 2 (Voie Générale ou CESEM Global Double Degree)</li>
+          <li>Programme Grande École (PGE), aux côtés de Rouen</li>
+          <li>Incubateur Startup Lab</li>
+          <li>Adresse enregistrée de l'établissement (avis de marché) : 59 rue Pierre Taittinger, 51100 Reims</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="campus-band rev rv">
+      <figure class="band-media">
+        <img src="assets/campus-students-building.webp" alt="Étudiants devant un bâtiment portant la signalétique NEOMA Business School" width="640" height="240" loading="lazy">
+        <figcaption>Photographie institutionnelle NEOMA Business School, actuellement publiée sur la page Alumni du site existant. Crédit : NEOMA Business School.</figcaption>
+      </figure>
+      <div class="band-text">
+        <h3>Rouen</h3>
+        <p class="band-kicker">L'autre campus du Programme Grande École, et l'un des trois campus qui accueillent les deux premières années du Global BBA.</p>
+        <ul>
+          <li>Global BBA, années 1 et 2</li>
+          <li>Programme Grande École (PGE), aux côtés de Reims</li>
+          <li>Incubateur Startup Lab</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="campus-band rv">
+      <figure class="band-media">
+        <img src="assets/campus-networking-event.webp" alt="Photographie d'un événement de mise en réseau NEOMA Business School" width="640" height="240" loading="lazy">
+        <figcaption>Photographie institutionnelle NEOMA Business School, actuellement publiée sur la page Fondation du site existant. Crédit : NEOMA Business School.</figcaption>
+      </figure>
+      <div class="band-text">
+        <h3>Paris</h3>
+        <p class="band-kicker">L'un des trois campus qui accueillent les deux premières années du Global BBA.</p>
+        <ul>
+          <li>Global BBA, années 1 et 2</li>
+          <li>Incubateur Startup Lab</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="demo-note rv">NEOMA propose également un campus entièrement virtuel, en complément de ces trois implantations françaises. Le dossier consulté ne détaille pas davantage son fonctionnement.</p>
+  </div>
+</section>
+
+<section class="pad deep-band" aria-labelledby="lab-h">
+  <div class="wrap">
+    <div class="lab-grid">
+      <div>
+        <p class="t-eyebrow rv">Entrepreneuriat</p>
+        <h2 class="disp t-display rv" id="lab-h">Un incubateur sur chaque campus.</h2>
+        <p class="rv" style="margin-top:1rem">NEOMA Business School dispose d'incubateurs présents sur ses trois campus. Plus de 250 startups ont été lancées depuis 2011 dans le cadre de son Startup Lab, l'un des repères concrets de la vie entrepreneuriale de l'école.</p>
+      </div>
+      <div class="rv">
+        <span class="stat-figure">250+</span>
+        <span>startups lancées depuis 2011</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" aria-labelledby="motion-h" style="background:var(--ice)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="t-eyebrow rv">Approche visuelle</p>
+        <h2 class="disp t-display rv" id="motion-h">Sobriété, photographie réelle, budgets de performance.</h2>
+      </div>
+      <p class="t-lead rv">Un campus se raconte par ce qu'il montre vraiment. Le concept applique la même discipline à l'image et au mouvement qu'aux faits présentés sur cette page.</p>
+    </div>
+    <div class="approach">
+      <ul>
+        <li class="rv"><h4>Image</h4>Uniquement de la photographie institutionnelle NEOMA Business School : aucune banque d'images générique, aucun visage généré.</li>
+        <li class="rv">Formats WebP systématiques. Les trois photographies utilisées plus haut sur cette page pèsent chacune entre 16,4 Ko et 39,9 Ko pour un affichage 640 × 240, un poids maîtrisé par construction.</li>
+        <li class="rv">Chargement différé (lazy loading) hors de la première vue, et dimensions explicites pour éviter tout décalage visuel au chargement.</li>
+        <li class="rv">Chaque visuel reste crédité et retirable sur demande, comme indiqué en pied de page.</li>
+      </ul>
+      <ul>
+        <li class="rv"><h4>Mouvement</h4>Le système de révélation au défilement de cette page, comme de l'ensemble du concept, reste discret : un fondu léger, jamais un effet spectaculaire.</li>
+        <li class="rv">Le mouvement s'efface entièrement si l'appareil demande une réduction des animations (prefers-reduced-motion), conformément aux exigences d'accessibilité.</li>
+        <li class="rv">Aucune vidéo en lecture automatique, aucun défilement forcé, aucune temporisation imposée à l'utilisateur.</li>
+        <li class="rv">Cette sobriété s'inscrit dans une logique WCAG 2.1 AA, avec une vigilance particulière portée au RGAA, pertinente pour un établissement susceptible de recevoir une commande publique.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="pad cyan-band" aria-labelledby="cta-h">
+  <div class="wrap">
+    <h2 class="disp t-display rv" id="cta-h">Ces campus accueillent des parcours précis.</h2>
+    <p class="rv">Le Global BBA, le Programme Grande École et les autres formations NEOMA sont présentés en détail sur la page Programmes de ce concept.</p>
+    <a class="btn btn-lg rv" href="programmes.html">Découvrir les programmes</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="cols">
+    <div>
+      <h4>NEOMA Business School · Concept</h4>
+      <p>Concept non affilié préparé comme document de travail annexe à la réponse de Midnight Space au marché de création du nouveau site de NEOMA Business School avec support technique (TED 492932-2026, référence 2026-FCS-NBS-0014). Faits datés du 31 juillet et du 1er août 2026.</p>
+    </div>
+    <div>
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="programmes.html">Programmes</a></li>
+        <li><a href="campus.html">Campus</a></li>
+        <li><a href="approche.html">Approche</a></li>
+        <li><a href="credits.html">Crédits</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Midnight Space</h4>
+      <ul>
+        <li><a href="https://midnightspaceconsultancy.com" rel="noopener">midnightspaceconsultancy.com</a></li>
+        <li><a href="https://www.neoma-bs.fr/" rel="noopener">Site officiel de NEOMA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-legal">
+    <p>Images © NEOMA Business School, utilisées dans le cadre de ce concept non commercial avec mention de crédit, retirées immédiatement sur demande. Concept, design et code © Midnight Space.</p>
+  </div>
+</footer>
+
+<script>
+const toggle=document.querySelector('.nav-toggle'),links=document.getElementById('nav-links');
+toggle.addEventListener('click',()=>{const o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');toggle.setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){links.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.focus();}});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous" defer></script>
+<script defer>
+window.addEventListener('DOMContentLoaded',()=>{
+if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  gsap.registerPlugin(ScrollTrigger);
+  document.documentElement.classList.add('motion');
+  setTimeout(()=>{if(!ScrollTrigger.getAll().length)document.querySelectorAll('.rv:not(.in)').forEach(el=>el.classList.add('in'));},3000);
+  document.querySelectorAll('.hero .rv').forEach((el,i)=>setTimeout(()=>el.classList.add('in'),180+i*90));
+  ScrollTrigger.batch('.rv:not(.hero .rv)',{start:'top 88%',once:true,onEnter:b=>b.forEach((el,i)=>setTimeout(()=>el.classList.add('in'),i*80))});
+}});
+</script>
+</body>
+</html>

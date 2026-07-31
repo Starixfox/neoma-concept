@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programmes · Concept NEOMA Business School · Midnight Space</title>
+<meta name="description" content="Démonstration fonctionnelle d'un moteur de recherche de formations pour le concept de nouveau site NEOMA Business School, préparé par Midnight Space en réponse au marché TED 492932-2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23562C80'/%3E%3Ccircle cx='14' cy='14' r='6' fill='none' stroke='%234EC0EF' stroke-width='2.4'/%3E%3Cline x1='18.2' y1='18.2' x2='23' y2='23' stroke='%234EC0EF' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<!--
+  Font substitution note (see credits.html): Fraunces (display, equivalent libre du "National"
+  proprietaire de NEOMA) + Open Sans (texte courant, deja utilisee par NEOMA). Meme paire que sur
+  les quatre autres pages du concept, pour une identite typographique coherente sur tout le site.
+-->
+<style>
+:root{
+  --ink:#2f2f2f; --ink-74:rgba(47,47,47,.76); --ink-56:rgba(47,47,47,.72);
+  --paper:#ffffff; --ice:#f2f2f2; --surface:#ffffff;
+  --navy:#562c80; --deep:#310b48; --abyss:color-mix(in srgb, #310b48 82%, black);
+  --cyan:#4ec0ef; --act:#7a5c9f; --act-deep:#310b48;
+  --deep-ink:#f4eefa; --deep-ink-70:rgba(244,238,250,.78);
+  --hi:#9c1964; --hi-bg:#faeaf1; --med:#8a6a1a; --med-bg:#fbf1e0; --ok:#0f6b54; --ok-bg:#e6f5f1;
+  --radius:999px; --container:1180px;
+  --ease:cubic-bezier(0.625,0.05,0,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth}
+body{font-family:"Open Sans",-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--navy);color:#fff}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 24px}
+.disp{font-family:"Fraunces",serif;font-weight:600;letter-spacing:-0.01em;line-height:1.08}
+.t-hero{font-size:clamp(2.4rem,5vw,3.8rem);font-weight:600;letter-spacing:-0.018em}
+.t-display{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+.t-lead{font-size:clamp(1.06rem,1.5vw,1.24rem);color:var(--ink-74);line-height:1.55}
+.t-eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--act)}
+.skip-link{position:absolute;left:1rem;top:-4rem;z-index:200;background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:6px;transition:top .2s;text-decoration:none;font-weight:600}
+.skip-link:focus{top:1rem}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px;border-radius:2px}
+.concept-note{background:var(--abyss);color:var(--deep-ink-70);text-align:center;font-size:.8rem;padding:.45rem 1rem}
+.concept-note a{color:var(--deep-ink)}
+.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid rgba(47,47,47,.1)}
+.nav-inner{display:flex;align-items:center;gap:1.5rem;height:72px;max-width:var(--container);margin:0 auto;padding:0 24px}
+.brand{display:flex;align-items:center;text-decoration:none;margin-right:auto}
+.brand img{display:block;height:40px;width:auto}
+.nav-links{display:flex;gap:1.3rem;list-style:none}
+.nav-links>li{display:flex;align-items:center}
+.nav-links a{color:var(--ink-74);text-decoration:none;font-size:.93rem;font-weight:600;transition:color .2s}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--ink)}
+.nav-links>li>a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--act)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:var(--radius);text-decoration:none;font-weight:700;border:none;cursor:pointer;font-family:"Open Sans",sans-serif;transition:transform .18s var(--ease),background .25s,color .25s;white-space:nowrap}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--navy);color:#fff;padding:.7rem 1.5rem;font-size:.94rem}
+.btn-primary:hover{background:var(--act-deep)}
+.btn-lg{padding:.95rem 2rem;font-size:1.02rem}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:.5rem}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;transition:.3s var(--ease)}
+section{scroll-margin-top:88px}
+.pad{padding:6rem 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:2.8rem}
+.sec-head .t-lead{max-width:32em}
+.demo-note{display:inline-block;background:var(--ice);border-radius:8px;padding:.5rem .9rem;font-size:.8rem;color:var(--ink-56);margin-top:1.2rem}
+
+/* hero */
+.hero{background:var(--deep);color:#fff;padding:6.5rem 0 5rem}
+.hero .t-eyebrow{color:var(--cyan)}
+.hero h1{color:#fff;max-width:17ch;margin:.9rem 0 1.4rem}
+.hero p{color:rgba(244,238,250,.88);max-width:40em;font-size:clamp(1.02rem,1.4vw,1.18rem)}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:3rem;align-items:center}
+.hero-figure{border-radius:16px;overflow:hidden;position:relative;background:rgba(244,238,250,.06);box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.hero-figure img{display:block;width:100%;height:auto}
+.hero-figure figcaption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,rgba(10,3,15,.78),transparent);color:rgba(255,255,255,.92);font-size:.76rem;padding:1.6rem 1rem .7rem}
+
+/* finder */
+.finder-source-note{max-width:52em;font-size:.92rem;color:var(--ink-56);background:var(--ice);border-left:3px solid var(--cyan);padding:.85rem 1.1rem;border-radius:0 8px 8px 0;margin-bottom:2.4rem}
+.finder{background:var(--ice);border-radius:20px;padding:2.4rem;border:1px solid rgba(47,47,47,.08)}
+.finder-controls{display:grid;gap:1.4rem}
+.search-field label{display:block;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-56);margin-bottom:.5rem}
+.search-field input[type="search"]{width:100%;border:1px solid rgba(47,47,47,.18);background:#fff;border-radius:12px;padding:.9rem 1.1rem;font-size:1.02rem;font-family:inherit;color:var(--ink)}
+.search-field input[type="search"]:focus-visible{outline:3px solid var(--act);outline-offset:1px}
+.filter-row{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
+.filter-row-label{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-56);margin-right:.3rem}
+.chip{border:1px solid rgba(47,47,47,.18);background:#fff;color:var(--ink-74);border-radius:var(--radius);padding:.5rem 1rem;font-size:.86rem;font-weight:600;cursor:pointer;font-family:inherit;transition:background .2s,color .2s,border-color .2s}
+.chip:hover{border-color:var(--navy)}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.result-count{margin-top:1.6rem;font-size:.92rem;font-weight:600;color:var(--ink-74)}
+.prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:1.1rem}
+.prog-card{background:#fff;border:1px solid rgba(47,47,47,.1);border-radius:14px;padding:1.4rem;display:flex;flex-direction:column;gap:.5rem}
+.badge{align-self:flex-start;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.32rem .75rem;border-radius:var(--radius);margin-bottom:.2rem}
+.prog-card h3{font-family:"Fraunces",serif;font-weight:600;font-size:1.08rem;line-height:1.28;margin-bottom:.1rem}
+.prog-meta{font-size:.86rem;color:var(--ink-74);line-height:1.5}
+.prog-meta strong{color:var(--ink);font-weight:700}
+.prog-thin-note{font-size:.8rem;color:var(--ink-56);font-style:italic;margin-top:.2rem}
+.empty-state{text-align:center;padding:3rem 1rem;display:grid;gap:1.2rem;justify-items:center}
+.empty-state p{color:var(--ink-74);max-width:34em}
+
+/* badges per category, colours sourced from live NEOMA CSS (fact sheet palette table) */
+.badge-post-bac{background:#0168b0;color:#fff}
+.badge-pge{background:var(--navy);color:#fff}
+.badge-msc{background:#00a683;color:var(--deep)}
+.badge-ms-alt{background:#e1af5d;color:var(--deep)}
+.badge-emba{background:#9c1964;color:#fff}
+.badge-exec-ed{background:var(--act);color:#fff}
+.badge-doctorat{background:var(--cyan);color:var(--deep)}
+
+/* scope / editorial rows */
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:0 4rem}
+.scope h3{font-family:"Fraunces",serif;font-weight:600;font-size:1.1rem;margin-bottom:.6rem}
+.scope ul{list-style:none}
+.scope li{padding:1rem 0 1rem 1.8rem;border-top:1px solid rgba(47,47,47,.12);position:relative;color:var(--ink-74)}
+.scope li::before{content:"";position:absolute;left:0;top:1.45rem;width:9px;height:9px;border-radius:50%;background:var(--act)}
+.scope li b{color:var(--ink);font-weight:700}
+.a11y-note{max-width:52em;font-size:.92rem;color:var(--ink-56);background:var(--ok-bg);border-left:3px solid var(--ok);padding:.85rem 1.1rem;border-radius:0 8px 8px 0;margin-top:2.4rem}
+
+.deep-band{background:var(--deep);color:var(--deep-ink)}
+.deep-band .t-eyebrow{color:var(--cyan)}
+.deep-band h2,.deep-band h3{color:#fff}
+.deep-band p{color:var(--deep-ink-70)}
+.deep-band .scope li{border-top:1px solid rgba(244,238,250,.16)}
+.deep-band .scope li b{color:#fff}
+.deep-band .scope li{color:var(--deep-ink-70)}
+.cyan-band{background:var(--navy);color:#fff;text-align:center}
+.cyan-band h2{color:#fff;max-width:26ch;margin:0 auto}
+.cyan-band p{color:rgba(255,255,255,.9);max-width:36em;margin:1.2rem auto 0}
+.cyan-band .btn{background:var(--cyan);color:var(--deep);margin-top:2rem}
+.cyan-band .btn:hover{background:#7fd3f5}
+
+footer{background:var(--abyss);color:var(--deep-ink-70);padding:3.6rem 0 2.6rem;font-size:.92rem}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;max-width:var(--container);margin:0 auto;padding:0 24px}
+footer h4{color:#fff;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.9rem}
+footer a{color:var(--deep-ink-70)}
+footer a:hover{color:#fff}
+footer ul{list-style:none;display:grid;gap:.5rem}
+.foot-legal{max-width:var(--container);margin:2.6rem auto 0;padding:1.4rem 24px 0;border-top:1px solid rgba(244,238,250,.14);font-size:.8rem;color:rgba(244,238,250,.5)}
+.foot-legal a{color:rgba(244,238,250,.7)}
+
+.motion .rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.motion .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.rv{opacity:1 !important;transform:none !important}}
+
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-figure{max-width:420px}
+  .prog-grid{grid-template-columns:repeat(2,1fr)}
+  .scope{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+  .nav-links{position:fixed;inset:72px 0 auto 0;background:var(--paper);flex-direction:column;gap:0;padding:.6rem 0 1rem;border-bottom:1px solid rgba(47,47,47,.12);transform:translateY(-120vh);transition:transform .35s var(--ease);z-index:99}
+  .nav-links.open{transform:none}
+  .nav-links a{display:block;padding:.8rem 24px;font-size:1.05rem}
+  .nav-toggle{display:block}
+  .nav .btn-primary{display:none}
+}
+@media (max-width:560px){
+  .pad{padding:4.2rem 0}
+  .hero{padding:4.5rem 0 3.5rem}
+  .prog-grid{grid-template-columns:1fr}
+  .finder{padding:1.5rem}
+  footer .cols{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+<div class="concept-note">Concept non affilié préparé pour le marché de création du nouveau site de NEOMA Business School par Midnight Space. Ceci n'est pas le site officiel de NEOMA.</div>
+
+<nav class="nav" aria-label="Navigation principale">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="Concept NEOMA, retour à l'accueil">
+      <img src="assets/neoma-logo.svg" alt="Logo NEOMA Business School" width="109" height="38">
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="programmes.html" aria-current="page">Programmes</a></li>
+      <li><a href="campus.html">Campus</a></li>
+      <li><a href="approche.html">Approche</a></li>
+      <li><a href="credits.html">Crédits</a></li>
+    </ul>
+    <a class="btn btn-primary" href="approche.html">Notre approche</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="t-eyebrow rv">Programmes · démonstration fonctionnelle</p>
+        <h1 class="disp t-hero rv">Trouver sa formation, sans se perdre dans le menu.</h1>
+        <p class="rv">Le parcours le plus consulté d'un site d'école de commerce est celui d'un candidat qui cherche sa formation. Cette page en montre un aperçu fonctionnel : un moteur de recherche et de filtrage qui interroge, en direct et côté client, les intitulés réellement structurés dans la navigation de neoma-bs.fr.</p>
+      </div>
+      <figure class="hero-figure rv">
+        <img src="assets/header-portrait-teal.webp" alt="Portrait institutionnel d'une étudiante NEOMA, fond teal, repris de la page Programme Grande École du site actuel" width="1400" height="732" loading="eager">
+        <figcaption>Photographie institutionnelle NEOMA, page Programme Grande École du site actuel. Crédit en pied de page.</figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<section class="pad" aria-labelledby="finder-h" id="finder">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="t-eyebrow rv">Le différenciateur</p>
+        <h2 class="disp t-display rv" id="finder-h">Le moteur de recherche de formations.</h2>
+      </div>
+      <p class="t-lead rv">Recherche libre, filtre par niveau et filtre par campus, entièrement côté client. Le nombre de résultats est annoncé en direct pour les technologies d'assistance.</p>
+    </div>
+
+    <p class="finder-source-note rv">Les intitulés et informations de programmes affichés ci-dessous proviennent de neoma-bs.fr et sont simplifiés pour les besoins de ce concept. Le catalogue officiel des formations fait foi. Lorsqu'un attribut (campus, langue, durée, diplôme, coût, classement) n'a pas été relevé pour une formation donnée, il n'apparaît pas plutôt que d'être deviné.</p>
+
+    <div class="finder rv">
+      <div class="finder-controls">
+        <div class="search-field">
+          <label for="prog-search">Rechercher une formation</label>
+          <input type="search" id="prog-search" autocomplete="off" placeholder="Ex. Grande École, BBA, MSc Finance, doctorat...">
+        </div>
+        <div class="filter-row" role="group" aria-label="Filtrer par niveau">
+          <span class="filter-row-label">Niveau</span>
+          <button class="chip" type="button" data-filter="categorie" data-value="all" aria-pressed="true">Toutes les catégories</button>
+          <button class="chip" type="button" data-filter="categorie" data-value="post-bac" aria-pressed="false">Post-bac</button>
+          <button class="chip" type="button" data-filter="categorie" data-value="pge" aria-pressed="false">Grande École (PGE)</button>
+          <button class="chip" type="button" data-filter="categorie" data-value="msc" aria-pressed="false">MSc temps plein</button>
+          <button class="chip" type="button" data-filter="categorie" data-value="ms-alt" aria-pressed="false">Mastère spécialisé / alternance</button>
+          <button class="chip" type="button" data-filter="categorie" data-value="emba" aria-pressed="false">Executive MBA &amp; DBA</button>
+          <button class="chip" type="button" data-filter="categorie" data-value="exec-ed" aria-pressed="false">Executive Education</button>
+          <button class="chip" type="button" data-filter="categorie" data-value="doctorat" aria-pressed="false">École doctorale</button>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filtrer par campus">
+          <span class="filter-row-label">Campus</span>
+          <button class="chip" type="button" data-filter="campus" data-value="all" aria-pressed="true">Tous les campus</button>
+          <button class="chip" type="button" data-filter="campus" data-value="Reims" aria-pressed="false">Reims</button>
+          <button class="chip" type="button" data-filter="campus" data-value="Rouen" aria-pressed="false">Rouen</button>
+          <button class="chip" type="button" data-filter="campus" data-value="Paris" aria-pressed="false">Paris</button>
+        </div>
+      </div>
+
+      <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
+      <div class="prog-grid" id="prog-grid"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <p>Aucune formation ne correspond à ces critères. Essayez d'autres mots-clés ou réinitialisez les filtres.</p>
+        <button class="btn btn-primary" id="finder-reset" type="button">Réinitialiser les filtres</button>
+      </div>
+    </div>
+
+    <p class="a11y-note rv">Accessibilité : ce composant applique les critères RGAA (Référentiel Général d'Amélioration de l'Accessibilité) transposables à un module de filtrage : navigation complète au clavier, focus visible sur chaque contrôle, libellés de formulaire explicites et zone d'annonce (<code>aria-live</code>) qui communique le nombre de résultats aux technologies d'assistance. Un audit RGAA complet du composant reste nécessaire avant mise en production.</p>
+  </div>
+</section>
+
+<section class="pad deep-band" aria-labelledby="model-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="t-eyebrow rv">Architecture de contenu</p>
+        <h2 class="disp t-display rv" id="model-h">Comment fonctionnerait ce moteur en production.</h2>
+      </div>
+      <p class="t-lead rv">Le moteur ci-dessus n'est pas un gadget de démonstration isolé : il montre le principe d'une source de données structurée unique, qui alimenterait à la fois le moteur, les pages de programme, un futur comparateur et le site en anglais.</p>
+    </div>
+    <div class="scope">
+      <ul>
+        <li class="rv"><b>Une fiche structurée par formation</b> (niveau, campus, langue, durée, diplôme, coût, classement) rassemble dans un seul enregistrement les attributs illustrés ci-dessus pour Global BBA et le Programme Grande École.</li>
+        <li class="rv"><b>Le moteur de recherche interroge directement cette source</b> : aucun contenu dupliqué entre le moteur et les pages de programme, donc aucun risque de désynchronisation.</li>
+        <li class="rv"><b>Chaque programme génère sa propre page</b> à partir de la même fiche, avec les mêmes champs affichés dans un gabarit dédié.</li>
+        <li class="rv"><b>Un comparateur côte à côte</b> peut interroger les mêmes champs sans ressaisie, pour un candidat qui hésite entre deux formations.</li>
+      </ul>
+      <ul>
+        <li class="rv"><b>Le site actuel tourne sous Drupal 10</b> (thème personnalisé « neoma »), et sa même architecture multisite alimente déjà neoma-bs.fr et neoma-bs.com depuis un backend commun : la base est là pour un modèle de contenu structuré plutôt que du texte libre par page.</li>
+        <li class="rv"><b>Une fiche modifiée en français</b> peut être traduite et publiée sur le site en anglais sans reconstruire la structure de la page.</li>
+        <li class="rv"><b>Les équipes admissions et marketing</b> publient et mettent à jour les fiches via un flux éditorial avec relecture, sans intervention technique à chaque changement de campus, de coût ou de classement.</li>
+        <li class="rv"><b>Le contenu réel prévaut toujours</b> sur la démonstration : cette page reste un aperçu fonctionnel, pas le catalogue officiel des formations.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="pad cyan-band" aria-labelledby="cta-h">
+  <div class="wrap">
+    <h2 class="disp t-display rv" id="cta-h">Ce moteur n'est qu'un aperçu de la méthode.</h2>
+    <p class="rv">L'architecture de contenu complète, la méthodologie CMS et l'approche bilingue français/anglais sont détaillées dans notre approche de livraison.</p>
+    <a class="btn btn-lg rv" href="approche.html">Lire notre approche</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="cols">
+    <div>
+      <h4>NEOMA Business School · Concept</h4>
+      <p>Concept non affilié de refonte du site internet, préparé comme annexe de travail à la réponse de Midnight Space au marché de création du nouveau site de NEOMA Business School avec support technique (TED 492932-2026, référence 2026-FCS-NBS-0014). Contenus datés du 31 juillet et du 1er août 2026.</p>
+    </div>
+    <div>
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="programmes.html">Programmes</a></li>
+        <li><a href="campus.html">Campus</a></li>
+        <li><a href="approche.html">Approche</a></li>
+        <li><a href="credits.html">Crédits</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Midnight Space</h4>
+      <ul>
+        <li><a href="https://midnightspaceconsultancy.com" rel="noopener">midnightspaceconsultancy.com</a></li>
+        <li><a href="https://www.neoma-bs.fr/" rel="noopener">Site officiel de NEOMA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-legal">
+    <p>Images © NEOMA Business School, utilisées dans ce concept non commercial avec mention de la source ; retirées immédiatement sur demande. Logo NEOMA reproduit à l'identique depuis les fichiers officiels du site actuel. Police d'affichage : Fraunces (Google Fonts), substitut libre à la police propriétaire du site actuel, voir la page Crédits. Concept, design et code © Midnight Space.</p>
+  </div>
+</footer>
+
+<script>
+const toggle=document.querySelector('.nav-toggle'),links=document.getElementById('nav-links');
+toggle.addEventListener('click',()=>{const o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');toggle.setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){links.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.focus();}});
+</script>
+<script>
+/*
+  PROGRAMMES: built only from the programme names and attributes recorded in fact-sheet.md
+  (section "Programme portfolio"). Names are given exactly as sourced from NEOMA's mega-menu.
+  campus / langue / duree / diplome / cout / classement / parcours are included ONLY for
+  Global BBA and the Programme Grande Ecole, the two programmes whose attributes were
+  confirmed on their own pages during scouting. Every other entry carries just its sourced
+  name and its sourced mega-menu category; no other attribute is invented or guessed.
+*/
+const PROGRAMMES=[
+  {nom:"Global BBA · Bachelor international en management",categorie:"post-bac",categorieLabel:"Formations post-bac",
+    campus:["Reims","Rouen","Paris"],
+    langue:"Français et anglais, transition vers 100 % anglais dès la 1re ou la 2e année",
+    duree:"4 ans",
+    diplome:"Global Bachelor in Business Administration (Bac+4 visé), grade de licence, RNCP niveau 6",
+    cout:"Environ 13 500 à 14 000 € / an",
+    classement:"3e en France, classement BBA Le Figaro 2025",
+    parcours:"Voie générale ou CESEM Global Double Degree"},
+  {nom:"TEMA",categorie:"post-bac",categorieLabel:"Formations post-bac"},
+  {nom:"Bachelor en management des services",categorie:"post-bac",categorieLabel:"Formations post-bac"},
+  {nom:"Programme Grande École (PGE) · Formation d'excellence en management",categorie:"pge",categorieLabel:"Programme Grande École (PGE)",
+    campus:["Reims","Rouen"],
+    langue:"Français ou anglais dès la 1re année",
+    duree:"2 à 4 ans (pré-master puis M1 et M2)",
+    diplome:"Grade de master (Bac+5), RNCP niveau 7",
+    cout:"Pré-master : 17 500 à 18 000 €/an ; M1 et M2 : environ 36 000 à 37 000 €",
+    classement:"7e, Master in Management, Challenges 2026 ; 30e, Master in Management, Financial Times 2025"},
+  {nom:"Masters of Science (MSc) temps plein · Finance",categorie:"msc",categorieLabel:"Masters of Science (MSc) temps plein"},
+  {nom:"Masters of Science (MSc) temps plein · Marketing",categorie:"msc",categorieLabel:"Masters of Science (MSc) temps plein"},
+  {nom:"Masters of Science (MSc) temps plein · Management et stratégie",categorie:"msc",categorieLabel:"Masters of Science (MSc) temps plein"},
+  {nom:"Masters of Science (MSc) temps plein · Expertise sectorielle",categorie:"msc",categorieLabel:"Masters of Science (MSc) temps plein"},
+  {nom:"Masters of Science (MSc) temps plein · International Pre-Master",categorie:"msc",categorieLabel:"Masters of Science (MSc) temps plein"},
+  {nom:"Mastères spécialisés / MSc en alternance · Finance",categorie:"ms-alt",categorieLabel:"Mastères spécialisés / MSc en alternance"},
+  {nom:"Mastères spécialisés / MSc en alternance · Marketing",categorie:"ms-alt",categorieLabel:"Mastères spécialisés / MSc en alternance"},
+  {nom:"Mastères spécialisés / MSc en alternance · Management et stratégie",categorie:"ms-alt",categorieLabel:"Mastères spécialisés / MSc en alternance"},
+  {nom:"Mastères spécialisés / MSc en alternance · Expertise sectorielle",categorie:"ms-alt",categorieLabel:"Mastères spécialisés / MSc en alternance"},
+  {nom:"Mastères spécialisés / MSc en alternance · Année préparatoire",categorie:"ms-alt",categorieLabel:"Mastères spécialisés / MSc en alternance"},
+  {nom:"Global EMBA",categorie:"emba",categorieLabel:"Executive MBA & DBA"},
+  {nom:"Global EMBA Flex",categorie:"emba",categorieLabel:"Executive MBA & DBA"},
+  {nom:"Doctorat en administration des affaires (DBA)",categorie:"emba",categorieLabel:"Executive MBA & DBA"},
+  {nom:"Executive MSc Business Development",categorie:"exec-ed",categorieLabel:"Executive Education"},
+  {nom:"General Management Programme",categorie:"exec-ed",categorieLabel:"Executive Education"},
+  {nom:"Certificats Executive",categorie:"exec-ed",categorieLabel:"Executive Education"},
+  {nom:"VAE",categorie:"exec-ed",categorieLabel:"Executive Education"},
+  {nom:"Formations sur mesure",categorie:"exec-ed",categorieLabel:"Executive Education"},
+  {nom:"École doctorale",categorie:"doctorat",categorieLabel:"École doctorale"}
+];
+
+const grid=document.getElementById('prog-grid');
+const countEl=document.getElementById('result-count');
+const emptyEl=document.getElementById('empty-state');
+const searchInput=document.getElementById('prog-search');
+const state={q:'',categorie:'all',campus:'all'};
+
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function matches(p){
+  if(state.categorie!=='all'&&p.categorie!==state.categorie)return false;
+  if(state.campus!=='all'&&(!p.campus||!p.campus.includes(state.campus)))return false;
+  if(state.q){
+    const q=state.q.toLowerCase();
+    const hay=(p.nom+' '+p.categorieLabel).toLowerCase();
+    if(!hay.includes(q))return false;
+  }
+  return true;
+}
+
+function cardHTML(p){
+  const details=[];
+  if(p.campus)details.push(`<p class="prog-meta"><strong>Campus </strong>${esc(p.campus.join(', '))}</p>`);
+  if(p.langue)details.push(`<p class="prog-meta"><strong>Langue </strong>${esc(p.langue)}</p>`);
+  if(p.duree)details.push(`<p class="prog-meta"><strong>Durée </strong>${esc(p.duree)}</p>`);
+  if(p.diplome)details.push(`<p class="prog-meta"><strong>Diplôme </strong>${esc(p.diplome)}</p>`);
+  if(p.cout)details.push(`<p class="prog-meta"><strong>Coût </strong>${esc(p.cout)}</p>`);
+  if(p.classement)details.push(`<p class="prog-meta"><strong>Classement </strong>${esc(p.classement)}</p>`);
+  if(p.parcours)details.push(`<p class="prog-meta"><strong>Parcours </strong>${esc(p.parcours)}</p>`);
+  const thin=details.length===0?'<p class="prog-thin-note">Fiche détaillée non disponible pour cette démonstration.</p>':'';
+  return `<article class="prog-card"><span class="badge badge-${p.categorie}">${esc(p.categorieLabel)}</span><h3>${esc(p.nom)}</h3>${details.join('')}${thin}</article>`;
+}
+
+function render(){
+  const results=PROGRAMMES.filter(matches);
+  grid.innerHTML=results.map(cardHTML).join('');
+  const n=results.length,total=PROGRAMMES.length;
+  countEl.textContent=(n===0?'Aucune formation':(n===1?'1 formation affichée':n+' formations affichées'))+' sur '+total+'.';
+  emptyEl.hidden=n!==0;
+  grid.hidden=n===0;
+}
+
+searchInput.addEventListener('input',()=>{state.q=searchInput.value.trim();render();});
+
+document.querySelectorAll('.chip').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const group=btn.dataset.filter;
+    document.querySelectorAll(`.chip[data-filter="${group}"]`).forEach(b=>b.setAttribute('aria-pressed', b===btn?'true':'false'));
+    state[group]=btn.dataset.value;
+    render();
+  });
+});
+
+document.getElementById('finder-reset').addEventListener('click',()=>{
+  state.q='';state.categorie='all';state.campus='all';
+  searchInput.value='';
+  document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed', b.dataset.value==='all'?'true':'false'));
+  render();
+  searchInput.focus();
+});
+
+render();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous" defer></script>
+<script defer>
+window.addEventListener('DOMContentLoaded',()=>{
+if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  gsap.registerPlugin(ScrollTrigger);
+  document.documentElement.classList.add('motion');
+  setTimeout(()=>{if(!ScrollTrigger.getAll().length)document.querySelectorAll('.rv:not(.in)').forEach(el=>el.classList.add('in'));},3000);
+  document.querySelectorAll('.hero .rv').forEach((el,i)=>setTimeout(()=>el.classList.add('in'),180+i*90));
+  ScrollTrigger.batch('.rv:not(.hero .rv)',{start:'top 88%',once:true,onEnter:b=>b.forEach((el,i)=>setTimeout(()=>el.classList.add('in'),i*80))});
+}});
+</script>
+</body>
+</html>

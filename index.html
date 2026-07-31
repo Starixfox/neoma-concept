@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEOMA Business School · Concept de site · Midnight Space</title>
+<meta name="description" content="Concept de refonte non affilié pour la consultation NEOMA Business School (TED 492932-2026) : création du nouveau site et support technique, avec un sélecteur de langue FR / EN fonctionnel. Préparé par Midnight Space.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23310B48'/%3E%3Cpath d='M11 21 L16 10 L21 21' stroke='%234EC0EF' stroke-width='2.2' fill='none' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M13.2 16.5 L18.8 16.5' stroke='%234EC0EF' stroke-width='1.6' fill='none' opacity='.75'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   NEOMA BUSINESS SCHOOL - CONCEPT REDESIGN (annexe Midnight Space)
+   Palette issue de fact-sheet.md : violet principal #562C80,
+   violet fonce #310B48, teinte violette #7A5C9F, cyan #4EC0EF.
+   Fraunces (display, equivalent libre du "National" proprietaire
+   de NEOMA) + Open Sans (texte courant, deja utilisee par NEOMA).
+   WCAG 2.1 AA, vigilance RGAA. Systeme de conception clone de
+   mercator-demo (architecture identique, palette et contenu
+   remplaces).
+   ============================================================ */
+:root{
+  --ink:#2f2f2f; --ink-74:rgba(47,47,47,.78); --ink-56:rgba(47,47,47,.72);
+  --paper:#ffffff; --ice:#f2f2f2; --surface:#ffffff;
+  --navy:#562c80; --deep:#310b48; --abyss:#27093a;
+  --tint:#7a5c9f;
+  --cyan:#4ec0ef; --act:#562c80; --act-deep:#310b48;
+  --deep-ink:#f3edf7; --deep-ink-70:rgba(243,237,247,.78);
+  --tag-magenta:#9c1964; --tag-blue:#0168b0; --tag-teal:#00a683; --tag-gold:#e1af5d;
+  --radius:999px; --container:1180px;
+  --ease:cubic-bezier(0.625,0.05,0,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Open Sans",-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--navy);color:#fff}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 24px}
+.disp{font-family:"Fraunces",serif;font-weight:600;letter-spacing:-0.01em;line-height:1.08}
+.t-hero{font-size:clamp(2.7rem,6vw,4.5rem);font-weight:600;letter-spacing:-0.018em}
+.t-display{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+.t-title{font-size:clamp(1.25rem,2.1vw,1.6rem);line-height:1.15}
+.t-lead{font-size:clamp(1.06rem,1.5vw,1.24rem);color:var(--ink-74);line-height:1.55}
+.t-eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--act);font-family:"Open Sans",sans-serif}
+.t-source{font-size:.82rem;color:var(--ink-56);line-height:1.5}
+.skip-link{position:absolute;left:1rem;top:-4rem;z-index:200;background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:6px;transition:top .2s;text-decoration:none;font-weight:600}
+.skip-link:focus{top:1rem}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px;border-radius:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.concept-note{background:var(--abyss);color:var(--deep-ink-70);text-align:center;font-size:.8rem;padding:.45rem 1rem}
+.concept-note a{color:var(--deep-ink)}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid rgba(47,47,47,.1)}
+.nav-inner{display:flex;align-items:center;gap:1.5rem;height:72px;max-width:var(--container);margin:0 auto;padding:0 24px}
+.brand{display:flex;align-items:center;text-decoration:none;margin-right:auto}
+.brand img{display:block;height:40px;width:auto}
+.nav-links{display:flex;gap:1.3rem;list-style:none}
+.nav-links>li{display:flex;align-items:center}
+.nav-links a{color:var(--ink-74);text-decoration:none;font-size:.93rem;font-weight:600;transition:color .2s}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--ink)}
+.nav-links>li>a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--act)}
+.lang{display:flex;align-items:center;border:1px solid rgba(47,47,47,.18);border-radius:var(--radius);overflow:hidden}
+.lang button{background:none;border:none;cursor:pointer;font-family:"Open Sans",sans-serif;font-size:.82rem;font-weight:700;padding:.42rem .8rem;color:var(--ink-56);transition:background .2s,color .2s}
+.lang button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:var(--radius);text-decoration:none;font-weight:700;border:none;cursor:pointer;font-family:"Open Sans",sans-serif;transition:transform .18s var(--ease),background .25s,color .25s;white-space:nowrap}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--navy);color:#fff;padding:.7rem 1.5rem;font-size:.94rem}
+.btn-primary:hover{background:var(--act-deep)}
+.btn-ghost{border:2px solid rgba(47,47,47,.24);color:var(--ink);padding:.62rem 1.4rem;font-size:.94rem;background:none}
+.btn-ghost:hover{border-color:var(--act);color:var(--act)}
+.btn-quiet{color:var(--act);background:none;padding:.5rem .2rem;font-size:.95rem}
+.btn-quiet::after{content:"→";margin-left:.15rem;transition:transform .3s var(--ease)}
+.btn-quiet:hover::after{transform:translateX(4px)}
+.btn-lg{padding:.95rem 2rem;font-size:1.02rem}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:.5rem}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;transition:.3s var(--ease)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--deep);color:#fff;overflow:clip}
+#hero-shader{position:absolute;inset:0;opacity:.85}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(49,11,72,.55),rgba(49,11,72,.6) 70%,rgba(49,11,72,.92));pointer-events:none}
+.hero-inner{position:relative;z-index:2;padding:9.5rem 24px 7.5rem;max-width:var(--container);margin:0 auto}
+.hero .t-eyebrow{color:var(--cyan)}
+.hero h1{color:#fff;max-width:15ch;margin:.9rem 0 1.4rem}
+.hero p{color:rgba(243,237,247,.9);max-width:36em;font-size:clamp(1.06rem,1.5vw,1.24rem)}
+.hero-ctas{display:flex;gap:1rem;margin-top:2.4rem;flex-wrap:wrap}
+.hero .btn-primary{background:var(--cyan);color:var(--deep)}
+.hero .btn-primary:hover{background:#7fd4f4}
+.hero .btn-ghost{border-color:rgba(243,237,247,.4);color:#fff}
+.hero .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.hero-foot{position:relative;z-index:2;padding:0 24px 2rem;max-width:var(--container);margin:0 auto;font-size:.8rem;color:rgba(243,237,247,.55)}
+
+/* ---------- layout ---------- */
+section{scroll-margin-top:88px}
+.pad{padding:6rem 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:2.8rem}
+.sec-head .t-lead{max-width:32em}
+.demo-note{display:inline-block;background:var(--ice);border-radius:8px;padding:.5rem .9rem;font-size:.8rem;color:var(--ink-56);margin-top:1.2rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+
+.deep-band{background:var(--deep);color:var(--deep-ink)}
+.deep-band .t-eyebrow{color:var(--cyan)}
+.deep-band h2,.deep-band h3{color:#fff}
+.deep-band p{color:var(--deep-ink-70)}
+.cyan-band{background:var(--navy);color:#fff;text-align:center}
+.cyan-band h2{color:#fff;max-width:26ch;margin:0 auto}
+.cyan-band p{color:rgba(255,255,255,.92);max-width:36em;margin:1.2rem auto 0}
+.cyan-band .btn{background:var(--cyan);color:var(--deep);margin-top:2rem}
+.cyan-band .btn:hover{background:#7fd4f4}
+
+/* ---------- stat strip ---------- */
+.proof{border-top:1px solid rgba(47,47,47,.12);border-bottom:1px solid rgba(47,47,47,.12);background:var(--ice)}
+.proof-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;padding:2.1rem 24px;max-width:var(--container);margin:0 auto}
+.proof b{font-family:"Fraunces",serif;font-size:2.1rem;font-weight:600;display:block;line-height:1.05}
+.proof span{font-size:.88rem;color:var(--ink-56)}
+
+/* ---------- programme cards (lots) ---------- */
+.lots{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.lot{background:var(--surface);border:1px solid rgba(47,47,47,.14);border-radius:14px;padding:1.6rem 1.5rem 1.5rem;display:flex;flex-direction:column;gap:.7rem;text-decoration:none;color:var(--ink);transition:border-color .25s,transform .35s var(--ease)}
+.lot:hover{border-color:var(--act);transform:translateY(-3px)}
+.lot .k{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tint)}
+.lot h3{font-family:"Fraunces",serif;font-weight:600;font-size:1.3rem;line-height:1.15}
+.lot p{font-size:.93rem;color:var(--ink-74)}
+.lot .foot{font-size:.85rem;color:var(--act);font-weight:700;margin-top:auto;padding-top:.4rem}
+.lot .foot::after{content:"→";margin-left:.3rem}
+
+/* ---------- imagery ---------- */
+.figure{border-radius:14px;overflow:hidden;position:relative;background:var(--ice)}
+.figure img{display:block;width:100%;height:auto}
+.fig-cap{font-size:.78rem;color:var(--ink-56);margin-top:.55rem}
+.fig-cap a{color:inherit}
+.bleed{width:100vw;position:relative;left:50%;right:50%;margin-left:-50vw;margin-right:-50vw;overflow:hidden;background:var(--deep)}
+.bleed img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover;margin:0 auto}
+
+/* ---------- twin (apercu marche) ---------- */
+.twin{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid rgba(243,237,247,.16);border-radius:14px;overflow:hidden}
+.twin>div{padding:1.8rem 1.6rem;border-left:1px solid rgba(243,237,247,.16)}
+.twin>div:first-child{border-left:none}
+.twin .k{font-family:"Fraunces",serif;font-size:1.15rem;font-weight:600;color:var(--cyan);display:block;margin-bottom:.6rem}
+.twin p{font-size:.94rem}
+
+/* ---------- scope (creation / support) ---------- */
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:0 4rem;margin-top:2.6rem}
+.scope h3{font-family:"Fraunces",serif;font-weight:600;font-size:1.2rem;margin-bottom:.6rem}
+.scope ul{list-style:none}
+.scope li{padding:1rem 0 1rem 1.8rem;border-top:1px solid rgba(47,47,47,.12);position:relative;color:var(--ink-74)}
+.scope li::before{content:"";position:absolute;left:0;top:1.45rem;width:9px;height:9px;border-radius:50%;background:var(--dot,var(--act))}
+.deep-band .scope h3{color:#fff}
+.deep-band .scope li{color:var(--deep-ink-70);border-top-color:rgba(243,237,247,.16)}
+
+/* ---------- pillars ---------- */
+.pillars{display:grid;gap:0;margin-top:2.6rem}
+.pillar{display:grid;grid-template-columns:1fr 2fr;gap:2rem;padding:2rem 0;border-top:1px solid rgba(47,47,47,.12);align-items:baseline}
+.pillar:last-child{border-bottom:1px solid rgba(47,47,47,.12)}
+.pillar h3{font-family:"Fraunces",serif;font-weight:600;font-size:1.45rem}
+.pillar p{color:var(--ink-74);max-width:52em}
+.pillar p+p{margin-top:.8rem}
+
+/* ---------- footer ---------- */
+footer{background:var(--abyss);color:var(--deep-ink-70);padding:3.6rem 0 2.6rem;font-size:.92rem}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;max-width:var(--container);margin:0 auto;padding:0 24px}
+footer h4{color:#fff;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.9rem}
+footer a{color:var(--deep-ink-70)}
+footer a:hover{color:#fff}
+footer ul{list-style:none;display:grid;gap:.5rem}
+.foot-legal{max-width:var(--container);margin:2.6rem auto 0;padding:1.4rem 24px 0;border-top:1px solid rgba(243,237,247,.14);font-size:.8rem;color:rgba(243,237,247,.5)}
+.foot-legal a{color:rgba(243,237,247,.7)}
+
+/* ---------- reveals ---------- */
+.motion .rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.motion .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.rv{opacity:1 !important;transform:none !important}}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .lots,.twin,.split{grid-template-columns:1fr}
+  .twin>div{border-left:none;border-top:1px solid rgba(243,237,247,.16)}
+  .twin>div:first-child{border-top:none}
+  .scope{grid-template-columns:1fr;gap:0}
+  .proof-inner{grid-template-columns:repeat(2,1fr)}
+  footer .cols{grid-template-columns:1fr 1fr}
+  .pillar{grid-template-columns:1fr;gap:.6rem}
+  .nav-links{position:fixed;inset:72px 0 auto 0;background:var(--paper);flex-direction:column;gap:0;padding:.6rem 0 1rem;border-bottom:1px solid rgba(47,47,47,.12);transform:translateY(-120vh);transition:transform .35s var(--ease);z-index:99}
+  .nav-links.open{transform:none}
+  .nav-links a{display:block;padding:.8rem 24px;font-size:1.05rem}
+  .nav-toggle{display:block}
+  .nav .btn-primary{display:none}
+}
+@media (max-width:560px){.hero-inner{padding:7rem 24px 5.5rem}.pad{padding:4.2rem 0}footer .cols{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){.nav-links{transition:none}.lot,.btn,.btn-quiet::after{transition:none;transform:none!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="skip">Aller au contenu</a>
+<div class="concept-note" data-i18n="note">Concept non affilié préparé pour le marché de création du nouveau site de NEOMA Business School par Midnight Space. Ceci n'est pas le site officiel de NEOMA.</div>
+
+<nav class="nav" aria-label="Principal">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="Accueil du concept NEOMA · NEOMA concept home">
+      <img src="assets/neoma-logo.svg" alt="Logo NEOMA Business School" width="110" height="40">
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" aria-current="page" data-i18n="nav1">Accueil</a></li>
+      <li><a href="programmes.html" data-i18n="nav2">Programmes</a></li>
+      <li><a href="campus.html" data-i18n="nav3">Campus</a></li>
+      <li><a href="approche.html" data-i18n="nav4">Approche</a></li>
+      <li><a href="credits.html" data-i18n="nav5">Crédits</a></li>
+    </ul>
+    <!-- FR/EN switch is a homepage-only demonstration of the bilingual layer (see heroFoot copy below); the other four pages intentionally reuse the same .nav-links list without this control. -->
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button type="button" id="lang-fr" aria-pressed="true">FR</button>
+      <button type="button" id="lang-en" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn btn-primary" href="approche.html" data-i18n="navCta">Notre approche</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div id="hero-shader" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="t-eyebrow rv" data-i18n="heroEyebrow">Consultation 2026-FCS-NBS-0014 · Création du nouveau site NEOMA Business School</p>
+    <h1 class="disp t-hero rv" data-i18n="heroH1">Le prochain chapitre numérique de NEOMA.</h1>
+    <p class="rv" data-i18n="heroSub">Ce concept répond à la consultation ouverte de NEOMA Business School pour la création de son nouveau site internet et la mise en place de son support technique (TED 492932-2026). Il ne s'agit pas d'une simple maquette visuelle : la structure, la navigation et le sélecteur de langue FR / EN que vous voyez ici sont pleinement fonctionnels.</p>
+    <div class="hero-ctas rv">
+      <a class="btn btn-primary btn-lg" href="programmes.html" data-i18n="heroCta1">Découvrir les programmes</a>
+      <a class="btn btn-ghost btn-lg" href="approche.html" data-i18n="heroCta2">Notre approche</a>
+    </div>
+  </div>
+  <p class="hero-foot" data-i18n="heroFoot">Le sélecteur FR / EN ci-dessus est actif dès cette page d'accueil : NEOMA compte 29 % d'étudiants internationaux et 100 nationalités sur ses campus, un site pensé pour l'international n'est pas une option secondaire.</p>
+</header>
+
+<!-- ============ PROOF ============ -->
+<div class="proof" role="group" aria-label="Chiffres clés">
+  <div class="proof-inner">
+    <div class="rv"><b data-count="3">3</b><span data-i18n="p1">campus en France, plus 1 campus 100 % virtuel</span></div>
+    <div class="rv"><b data-count="7">7</b><span data-i18n="p2">familles de formations, du Bachelor au Doctorat</span></div>
+    <div class="rv"><b data-count="290000" data-suffix=" €">290 000 €</b><span data-i18n="p3">montant maximum de l'accord-cadre, hors taxes</span></div>
+    <div class="rv"><b data-count="48">48</b><span data-i18n="p4">mois de durée initiale, jusqu'à 3 reconductions</span></div>
+  </div>
+</div>
+
+<!-- ============ L'ECOLE EN TROIS TEMPS ============ -->
+<section class="pad" aria-labelledby="sch-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="t-eyebrow rv" data-i18n="schEyebrow">L'école, en bref</p>
+        <h2 class="disp t-display rv" id="sch-h" data-i18n="schH">Une école, trois focales.</h2>
+      </div>
+      <p class="t-lead rv" data-i18n="schLead">Trois lectures de NEOMA, construites uniquement à partir de ce que l'école publie elle-même.</p>
+    </div>
+
+    <div class="split">
+      <figure class="figure rv">
+        <img src="assets/hero-student-portrait.webp" width="1000" height="798" loading="lazy" alt="Portrait studio d'une étudiante NEOMA, fond jaune." data-i18n-alt="row1ImgAlt">
+        <figcaption class="fig-cap" data-i18n="row1ImgCap">Photographie © NEOMA Business School, utilisée ici à titre d'illustration.</figcaption>
+      </figure>
+      <div>
+        <h3 class="disp t-title rv" data-i18n="row1h">Une école de commerce et de management ancrée à Reims, Rouen et Paris</h3>
+        <p class="rv" style="margin-top:.9rem" data-i18n="row1p">NEOMA est une école de commerce et de management qui propose des formations du Bachelor au Mastère et à l'Executive Education, à Reims, Rouen et Paris. Établissement d'enseignement supérieur technique privé, l'école résume son ambition en une ligne : « Donnons à la jeunesse le pouvoir d'agir. »</p>
+        <p class="rv" style="margin-top:.8rem" data-i18n="row1p2">Côté étudiants, 50 % suivent le Programme Grande École, 29 % sont internationaux et représentent 100 nationalités, 1 600 sont alternants et 35 % bénéficient d'une aide, bourse ou apprentissage.</p>
+      </div>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar rv">
+        <h3 data-i18n="row2h">Trois accréditations, un réseau mondial</h3>
+        <p data-i18n="row2p">NEOMA est accréditée Equis, AACSB et AMBA (Association of MBAs). L'école s'appuie sur un réseau de 400 partenaires internationaux dans 61 pays, dont 88 % sont eux-mêmes accrédités. Ses 80 000 diplômés sont répartis dans 127 pays ; 25 % d'entre eux travaillent aujourd'hui à l'international. Elle se classe 3ᵉ au ChangeNow World x Les Echos, et figure dans le TOP 6/7 en France ainsi que dans le TOP 30 mondial pour 2025-2026.</p>
+      </div>
+      <div class="pillar rv">
+        <h3 data-i18n="row3h">Une communauté enseignante et étudiante largement internationale</h3>
+        <p data-i18n="row3p">La faculté réunit 230 professeurs permanents, dont 86 % d'enseignants-chercheurs internationaux et 40 nationalités représentées, dont 13 européennes. Elle est soutenue par 740 collaborateurs. Côté vie étudiante, 97 associations et clubs mobilisent 2 400 étudiants autour de 500 événements chaque année, aux côtés d'un Startup Lab présent sur les 3 campus, avec plus de 250 startups lancées depuis 2011. L'école est certifiée Qualiopi et affiche un index d'égalité professionnelle de 89/100 en 2025.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BANDE PLEIN FORMAT : VIE DE CAMPUS ============ -->
+<section class="pad" style="background:var(--ice)" aria-labelledby="band-h">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:2rem">
+      <div>
+        <p class="t-eyebrow rv" data-i18n="bandEyebrow">Sur les campus</p>
+        <h2 class="disp t-display rv" id="band-h" data-i18n="bandH">La vie de campus, telle qu'elle est déjà racontée.</h2>
+      </div>
+      <p class="t-lead rv" data-i18n="bandLead">Une photographie du fonds NEOMA, reprise ici pour montrer comment ce concept traiterait l'image de campus en plein format.</p>
+    </div>
+  </div>
+  <div class="bleed rv">
+    <img src="assets/campus-life-group-steps.webp" width="640" height="240" loading="lazy" alt="Groupe d'étudiants sur les marches d'un bâtiment NEOMA, signalétique NEOMA visible." data-i18n-alt="bandImgAlt">
+  </div>
+  <div class="wrap">
+    <p class="fig-cap rv" style="margin-top:1rem" data-i18n="campCap">Vie de campus. Photographie © NEOMA Business School, utilisée ici à titre d'illustration du futur site ; retirée sur simple demande.</p>
+  </div>
+</section>
+
+<!-- ============ PROGRAMMES (TEASER) ============ -->
+<section class="pad" aria-labelledby="prog-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="t-eyebrow rv" data-i18n="progEyebrow">Portefeuille de formations</p>
+        <h2 class="disp t-display rv" id="prog-h" data-i18n="progH">Du Bachelor au Doctorat, sept familles de formations.</h2>
+      </div>
+      <p class="t-lead rv" data-i18n="progLead">Cette page d'accueil n'en présente qu'un aperçu : la page Programmes détaille chaque famille telle qu'elle est structurée dans le menu actuel de NEOMA.</p>
+    </div>
+    <div class="lots">
+      <a class="lot rv" href="programmes.html">
+        <span class="k" data-i18n="prog1k">Formations post-bac</span>
+        <h3 data-i18n="prog1h">Global BBA</h3>
+        <p data-i18n="prog1p">Bachelor International en Management, campus de Reims, Rouen et Paris (1ʳᵉ et 2ᵉ années), sur 4 ans. Diplôme Bac+4 visé, Grade de Licence, RNCP niveau 6. 3ᵉ du classement Bachelor Le Figaro 2025.</p>
+        <span class="foot" data-i18n="prog1f">Voir la fiche programme</span>
+      </a>
+      <a class="lot rv" href="programmes.html">
+        <span class="k" data-i18n="prog2k">Programme Grande École</span>
+        <h3 data-i18n="prog2h">Formation d'Excellence en Management</h3>
+        <p data-i18n="prog2p">Campus de Reims et Rouen, de 2 à 4 ans (Pré-Master puis M1/M2), en français ou en anglais dès la première année. Grade de Master (Bac+5), RNCP niveau 7. 7ᵉ au classement Challenges 2026, 30ᵉ au Financial Times 2025.</p>
+        <span class="foot" data-i18n="prog2f">Voir la fiche programme</span>
+      </a>
+      <a class="lot rv" href="programmes.html">
+        <span class="k" data-i18n="prog3k">Et cinq autres familles</span>
+        <h3 data-i18n="prog3h">Masters, Mastères, Executive, Doctorat</h3>
+        <p data-i18n="prog3p">Masters of Science, Mastères Spécialisés en alternance, Executive MBA et DBA, Executive Education, École Doctorale : cinq familles supplémentaires, présentées en détail sur la page Programmes.</p>
+        <span class="foot" data-i18n="prog3f">Explorer les 7 familles</span>
+      </a>
+    </div>
+    <p class="demo-note rv" data-i18n="progNote">Les niveaux, campus et langues indiqués ici sont ceux confirmés pour le Global BBA et le Programme Grande École uniquement ; les autres familles reprennent la structure exacte du menu actuel de NEOMA, détaillée sur la page Programmes.</p>
+  </div>
+</section>
+
+<!-- ============ LE MARCHE ============ -->
+<section class="pad deep-band" aria-labelledby="ten-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="t-eyebrow rv" data-i18n="tenEyebrow">Consultation 2026-FCS-NBS-0014</p>
+        <h2 class="disp t-display rv" id="ten-h" data-i18n="tenH">Ce concept face au périmètre du marché.</h2>
+      </div>
+      <p class="t-lead rv" style="color:var(--deep-ink-70)" data-i18n="tenLead">Un accord-cadre sans remise en concurrence, un seul titulaire, exécuté par bons de commande : deux volets composent la consultation, la création du site et son support technique. Voici comment ce concept y répond.</p>
+    </div>
+
+    <div class="twin rv">
+      <div><span class="k" data-i18n="tw1k">Procédure</span><p data-i18n="tw1p">Procédure ouverte, non accélérée, directive 2014/24/UE. Lot unique (CPV 72413000), acheteur NEOMA REIMS.</p></div>
+      <div><span class="k" data-i18n="tw2k">Valeur et durée</span><p data-i18n="tw2p">290 000 € HT maximum sur l'ensemble de l'accord-cadre. Durée initiale de 48 mois à compter du 9 septembre 2026, jusqu'à 3 reconductions.</p></div>
+      <div><span class="k" data-i18n="tw3k">Critères d'attribution</span><p data-i18n="tw3p">Prix 40 % ; valeur technique 50 % (qualité de la proposition 20 %, maîtrise technologique et moyens humains 20 %, méthodologie 10 %) ; qualité RSE de l'offre 10 %.</p></div>
+    </div>
+
+    <div class="scope">
+      <div>
+        <h3 class="rv" data-i18n="scopeCreateH">Création du site</h3>
+        <ul>
+          <li class="rv" style="--dot:var(--tag-magenta)" data-i18n="sc1">Une identité visuelle recolorée à partir de la charte NEOMA existante, sans rupture pour les publics qui connaissent déjà l'école.</li>
+          <li class="rv" style="--dot:var(--tag-blue)" data-i18n="sc2">Une architecture d'information calquée sur les familles de formation réelles de NEOMA, du Bachelor au Doctorat.</li>
+          <li class="rv" style="--dot:var(--tag-teal)" data-i18n="sc3">Une couche bilingue FR / EN fonctionnelle dès la page d'accueil, cohérente avec la présence internationale de l'école.</li>
+          <li class="rv" style="--dot:var(--tag-gold)" data-i18n="sc4">Une exigence d'accessibilité posée dès la conception : WCAG 2.1 AA, avec une vigilance RGAA compte tenu du cadre de la commande publique.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="rv" data-i18n="scopeSupportH">Support technique</h3>
+        <ul>
+          <li class="rv" style="--dot:var(--tag-magenta)" data-i18n="sc5">Une cadence de maintenance évolutive pensée pour un accord-cadre de 48 mois, reconductible jusqu'à trois fois.</li>
+          <li class="rv" style="--dot:var(--tag-blue)" data-i18n="sc6">Une gouvernance de contenu simple au quotidien pour les équipes NEOMA : publication, mise à jour des fiches programmes, gestion des campagnes.</li>
+          <li class="rv" style="--dot:var(--tag-teal)" data-i18n="sc7">Un budget de performance surveillé dans la durée, pas seulement au lancement.</li>
+          <li class="rv" style="--dot:var(--tag-gold)" data-i18n="sc8">Une passation de connaissances claire, côté code et côté contenu, condition d'un support technique réellement assumable.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="demo-note rv" style="background:rgba(243,237,247,.08);color:rgba(243,237,247,.68)" data-i18n="tenNote">Les 48 mois correspondent à la durée initiale de l'accord-cadre fixée par NEOMA, reconductible jusqu'à trois fois, pour un montant maximum de 290 000 € HT sur l'ensemble de la durée. Ce n'est pas le temps de construction du site : la création s'inscrit dans les premières semaines du marché, le reste de la durée constituant l'enveloppe de support technique et de maintenance.</p>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="pad cyan-band" aria-labelledby="cta-h">
+  <div class="wrap">
+    <h2 class="disp t-display rv" id="cta-h" data-i18n="ctaH">Une méthode détaillée sur la page Approche.</h2>
+    <p class="rv" data-i18n="ctaP">Calendrier, gouvernance de contenu et logique tarifaire : la page Approche explique comment ce concept deviendrait un site en production.</p>
+    <a class="btn btn-lg rv" href="approche.html" data-i18n="ctaBtn">Lire notre approche</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="cols">
+    <div>
+      <h4>NEOMA Business School · Concept</h4>
+      <p data-i18n="footAbout">Concept de refonte non affilié, préparé comme annexe de travail à la réponse de Midnight Space à la consultation NEOMA Business School (TED 492932-2026, réf. 2026-FCS-NBS-0014). Tous les faits organisationnels proviennent de neoma-bs.fr.</p>
+    </div>
+    <div>
+      <h4 data-i18n="footPages">Pages</h4>
+      <ul>
+        <li><a href="index.html" data-i18n="nav1">Accueil</a></li>
+        <li><a href="programmes.html" data-i18n="nav2">Programmes</a></li>
+        <li><a href="campus.html" data-i18n="nav3">Campus</a></li>
+        <li><a href="approche.html" data-i18n="nav4">Approche</a></li>
+        <li><a href="credits.html" data-i18n="nav5">Crédits</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Midnight Space</h4>
+      <ul>
+        <li><a href="https://midnightspaceconsultancy.com" rel="noopener">midnightspaceconsultancy.com</a></li>
+        <li><a href="https://www.neoma-bs.fr/" rel="noopener" data-i18n="footReal">Site officiel de NEOMA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-legal">
+    <p data-i18n="footLegal">Photographies et logo © NEOMA Business School, utilisés dans ce concept non commercial à titre d'illustration et avec mention de la source ; retirés immédiatement sur demande. Typographie de titre : National (NEOMA) remplacée ici par Fraunces (Google Fonts), un équivalent libre ; texte courant en Open Sans (Google Fonts), déjà utilisée par NEOMA. Concept, design et code © Midnight Space.</p>
+  </div>
+</footer>
+
+<script>
+/* ---------- nav toggle ---------- */
+const toggle=document.querySelector('.nav-toggle'),links=document.getElementById('nav-links');
+toggle.addEventListener('click',()=>{const o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');toggle.setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){links.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.focus();}});
+
+/* ---------- FR/EN bilingual layer: working preview, French-first ----------
+   French lives in the markup (the default, matching the tender's language
+   requirement). English lives in the dictionary below. In production this
+   pairing would be produced editorially, not just for this demo; here it
+   demonstrates instant, layout-safe switching in both directions. */
+const EN={
+skip:"Skip to content",
+note:"Unaffiliated concept prepared by Midnight Space for the tender to create the new NEOMA Business School website. This is not the official NEOMA website.",
+nav1:"Home",nav2:"Programmes",nav3:"Campus",nav4:"Approach",nav5:"Credits",
+navCta:"Our approach",
+heroEyebrow:"Tender 2026-FCS-NBS-0014 · Creation of the new NEOMA Business School website",
+heroH1:"NEOMA's next digital chapter.",
+heroSub:"This concept responds to NEOMA Business School's open tender for the creation of its new website and its technical support (TED 492932-2026). It is not a simple visual mockup: the structure, the navigation and the FR / EN language switch you see here are fully functional.",
+heroCta1:"Explore our programmes",heroCta2:"Our approach",
+heroFoot:"The FR / EN switch above is live from this homepage onward: with 29% international students and 100 nationalities on its campuses, a site built for an international audience is not a secondary option for NEOMA.",
+p1:"campuses in France, plus 1 fully virtual campus",
+p2:"programme families, from Bachelor's to Doctorate",
+p3:"maximum framework agreement value, excl. VAT",
+p4:"months initial term, up to 3 renewals",
+schEyebrow:"The school, in brief",schH:"One school, three focal points.",
+schLead:"Three readings of NEOMA, built only from what the school itself publishes.",
+row1h:"A business and management school rooted in Reims, Rouen and Paris",
+row1p:"NEOMA is a business and management school offering programmes from Bachelor's to Mastère and Executive Education, in Reims, Rouen and Paris. A private higher-education institution ('établissement d'enseignement supérieur technique privé'), the school sums up its ambition in one line: 'Let's give young people the power to act.'",
+row1p2:"On the student side, 50% are enrolled in the Programme Grande École, 29% are international and represent 100 nationalities, 1,600 are in work-study tracks, and 35% receive financial support, whether a grant or an apprenticeship contract.",
+row1ImgAlt:"Studio portrait of a NEOMA student, yellow background.",
+row1ImgCap:"Photograph © NEOMA Business School, used here as an illustration.",
+row2h:"Three accreditations, a worldwide network",
+row2p:"NEOMA holds three accreditations: Equis, AACSB and AMBA (Association of MBAs). The school draws on a network of 400 international partners across 61 countries, 88% of them themselves accredited. Its 80,000 graduates are spread across 127 countries; 25% of them now work internationally. It ranks 3rd in the ChangeNow World x Les Echos ranking, and features in the France TOP 6/7 and the 2025-26 global TOP 30.",
+row3h:"A largely international faculty and student community",
+row3p:"The faculty numbers 230 permanent professors, 86% of them international research faculty, representing 40 nationalities, 13 of them European. They are supported by 740 staff members. On the student-life side, 97 associations and clubs mobilise 2,400 students around 500 events each year, alongside a Startup Lab present on all 3 campuses, with more than 250 startups launched since 2011. The school holds Qualiopi certification and reported a 2025 gender-equality index score of 89/100.",
+bandEyebrow:"On campus",bandH:"Campus life, already telling its own story.",
+bandLead:"A photograph from NEOMA's own library, used here to show how this concept would treat campus imagery at full scale.",
+bandImgAlt:"Group of students on the steps of a NEOMA building, NEOMA signage visible.",
+campCap:"Campus life. Photograph © NEOMA Business School, used here as an illustration of the future site; removed immediately on request.",
+progEyebrow:"Programme portfolio",progH:"From Bachelor's to Doctorate, seven programme families.",
+progLead:"This homepage shows only a glimpse: the Programmes page details every family exactly as structured in NEOMA's current navigation.",
+prog1k:"Undergraduate programmes",prog1h:"Global BBA",
+prog1p:"International Bachelor in Management, on the Reims, Rouen and Paris campuses (years 1 and 2), over 4 years. Bac+4 accredited degree, Grade de Licence, RNCP level 6. Ranked 3rd in Le Figaro's 2025 BBA ranking.",
+prog1f:"See the programme page",
+prog2k:"Programme Grande École",prog2h:"Excellence in Management programme",
+prog2p:"Reims and Rouen campuses, 2 to 4 years (Pré-Master then M1/M2), in French or English from year one. Grade de Master (Bac+5), RNCP level 7. Ranked 7th in the Challenges 2026 ranking, 30th in the Financial Times 2025 ranking.",
+prog2f:"See the programme page",
+prog3k:"And five more families",prog3h:"Master's, specialised, executive and doctoral programmes",
+prog3p:"Masters of Science, work-study Mastères Spécialisés, Executive MBA and DBA, Executive Education, Doctoral School: five further families, detailed in full on the Programmes page.",
+prog3f:"Explore all 7 families",
+progNote:"The levels, campuses and languages shown here are confirmed for the Global BBA and the Programme Grande École only; the other families follow the exact structure of NEOMA's current navigation menu, detailed on the Programmes page.",
+tenEyebrow:"Tender 2026-FCS-NBS-0014",tenH:"This concept measured against the scope of the tender.",
+tenLead:"A framework agreement without reopened competition, a single supplier, executed through purchase orders: the consultation has two components, site creation and technical support. Here is how this concept answers each one.",
+tw1k:"Procedure",tw1p:"Open procedure, not accelerated, under Directive 2014/24/EU. Single lot (CPV 72413000), buyer NEOMA REIMS.",
+tw2k:"Value and term",tw2p:"290,000 € excl. VAT maximum across the full framework agreement. Initial 48-month term from 9 September 2026, up to 3 renewals.",
+tw3k:"Award criteria",tw3p:"Price 40%; technical value 50% (quality of the proposal 20%, technology mastery and staffing 20%, methodology 10%); CSR quality of the offer 10%.",
+scopeCreateH:"Site creation",
+sc1:"A visual identity recoloured from NEOMA's existing brand guidelines, with no break in continuity for audiences who already know the school.",
+sc2:"An information architecture modelled on NEOMA's actual programme families, from Bachelor's to Doctorate.",
+sc3:"A functional FR / EN bilingual layer from the homepage onward, consistent with the school's international presence.",
+sc4:"An accessibility requirement built in from the start: WCAG 2.1 AA, with RGAA awareness given the public-procurement context.",
+scopeSupportH:"Technical support",
+sc5:"An evolutionary-maintenance cadence designed for a 48-month framework agreement, renewable up to three times.",
+sc6:"A content governance model that stays simple for NEOMA's teams day to day: publishing, updating programme pages, running campaigns.",
+sc7:"A performance budget monitored over time, not only at launch.",
+sc8:"A clear knowledge handover, on both code and content, the condition for technical support that can genuinely be sustained.",
+tenNote:"The 48 months are the initial term of the framework agreement set by NEOMA, renewable up to three times, for a maximum value of 290,000 € excl. VAT across its full duration. This is not the build time for the site: creation lands within the first weeks of the contract, with the rest of the term forming the technical-support and maintenance envelope.",
+ctaH:"A detailed method on the Approach page.",
+ctaP:"Timeline, content governance and pricing logic: the Approach page explains how this concept would become a production website.",
+ctaBtn:"Read our approach",
+footAbout:"Unaffiliated redesign concept, prepared as a working annex to Midnight Space's response to NEOMA Business School's tender (TED 492932-2026, ref. 2026-FCS-NBS-0014). All organisational facts are drawn from neoma-bs.fr.",
+footPages:"Pages",footReal:"Official NEOMA website",
+footLegal:"Photographs and logo © NEOMA Business School, used in this non-commercial concept as an illustration and with source credit; removed immediately on request. Display typeface: National (NEOMA) replaced here with Fraunces (Google Fonts), a free equivalent; body text in Open Sans (Google Fonts), already used by NEOMA. Concept, design and code © Midnight Space."
+};
+const FR={};
+document.querySelectorAll('[data-i18n]').forEach(el=>{FR[el.getAttribute('data-i18n')]=el.textContent;});
+document.querySelectorAll('[data-i18n-alt]').forEach(el=>{FR[el.getAttribute('data-i18n-alt')]=el.getAttribute('alt');});
+/* Numbers follow the active language too: 290 000 € becomes 290,000 € in EN. */
+const numLocale=()=>document.documentElement.lang==='en'?'en-US':'fr-FR';
+function formatCounts(){
+  document.querySelectorAll('.proof b[data-count]').forEach(el=>{
+    el.textContent=parseInt(el.getAttribute('data-count'),10).toLocaleString(numLocale())+(el.getAttribute('data-suffix')||'');
+  });
+}
+function setLang(l){
+  const dict=l==='en'?EN:FR;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(dict[k]!=null)el.textContent=dict[k];});
+  document.querySelectorAll('[data-i18n-alt]').forEach(el=>{const k=el.getAttribute('data-i18n-alt');if(dict[k]!=null)el.setAttribute('alt',dict[k]);});
+  document.documentElement.lang=l;
+  formatCounts();
+  document.getElementById('lang-fr').setAttribute('aria-pressed',l==='fr');
+  document.getElementById('lang-en').setAttribute('aria-pressed',l==='en');
+  try{localStorage.setItem('neoma-lang',l)}catch(e){}
+}
+document.getElementById('lang-fr').addEventListener('click',()=>setLang('fr'));
+document.getElementById('lang-en').addEventListener('click',()=>setLang('en'));
+try{if(localStorage.getItem('neoma-lang')==='en')setLang('en')}catch(e){}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous" defer></script>
+<script defer>
+window.addEventListener('DOMContentLoaded',()=>{
+if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  gsap.registerPlugin(ScrollTrigger);
+  document.documentElement.classList.add('motion');
+  setTimeout(()=>{if(!ScrollTrigger.getAll().length)document.querySelectorAll('.rv:not(.in)').forEach(el=>el.classList.add('in'));},3000);
+  document.querySelectorAll('.hero .rv, .hero-foot').forEach((el,i)=>setTimeout(()=>el.classList.add('in'),180+i*90));
+  ScrollTrigger.batch('.rv:not(.hero .rv)',{start:'top 88%',once:true,onEnter:b=>b.forEach((el,i)=>setTimeout(()=>el.classList.add('in'),i*80))});
+  document.querySelectorAll('.proof b[data-count]').forEach(el=>{
+    const target=parseInt(el.getAttribute('data-count'),10),suffix=el.getAttribute('data-suffix')||'',obj={v:0};
+    if(!target)return;
+    gsap.to(obj,{v:target,duration:1.6,ease:'power2.out',
+      scrollTrigger:{trigger:el,start:'top 92%',once:true},
+      onUpdate(){el.textContent=Math.round(obj.v).toLocaleString(numLocale())+suffix;}});
+  });
+}});
+</script>
+<script type="module">
+/* Hero shader background: the Axion Studio preset (Swirl → ChromaFlow →
+   FlutedGlass → FilmGrain, `shaders` package), regraded to NEOMA's
+   primary and dark purple with a cyan current. Pure enhancement: any
+   failure leaves the plain dark-purple hero. */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const mountShader = async () => {
+    const host = document.getElementById('hero-shader');
+    if (!host) return;
+    try {
+      const [{ default: React }, { createRoot }, S] = await Promise.all([
+        import('https://esm.sh/react@18.3.1'),
+        import('https://esm.sh/react-dom@18.3.1/client'),
+        import('https://esm.sh/shaders@2.5.124/react?deps=react@18.3.1,react-dom@18.3.1'),
+      ]);
+      const e = React.createElement;
+      const stage = document.createElement('div');
+      stage.style.cssText = 'position:absolute;inset:0';
+      host.prepend(stage);
+      createRoot(stage).render(
+        e(S.Shader, { style: { width: '100%', height: '100%' } },
+          e(S.Swirl, { colorA: '#310b48', colorB: '#562c80', detail: 1.7 }),
+          e(S.ChromaFlow, {
+            baseColor: '#310b48',
+            downColor: '#4ec0ef', leftColor: '#562c80',
+            rightColor: '#562c80', upColor: '#4ec0ef',
+            momentum: 13, radius: 3.5,
+          }),
+          e(S.FlutedGlass, {
+            aberration: 0.61, angle: 31, frequency: 8,
+            highlight: 0.12, highlightSoftness: 0, lightAngle: -90,
+            refraction: 4, shape: 'rounded', softness: 1, speed: 0.15,
+          }),
+          e(S.FilmGrain, { strength: 0.05 })
+        )
+      );
+    } catch (err) {
+      console.warn('hero shader skipped:', err && err.message);
+    }
+  };
+  if (document.readyState === 'complete') setTimeout(mountShader, 300);
+  else window.addEventListener('load', () => setTimeout(mountShader, 300), { once: true });
+}
+</script>
+</body>
+</html>

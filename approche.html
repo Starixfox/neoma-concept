@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Approche de livraison · Concept NEOMA Business School</title>
+<meta name="description" content="Comment Midnight Space livrerait la refonte du site de NEOMA Business School, critère par critère selon l'avis TED 492932-2026 : qualité technique, maîtrise technologique, méthodologie, RSE et prix.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23562C80'/%3E%3Cpath d='M7 23 L7 19 L13 19 L13 15 L19 15 L19 11 L25 11' stroke='%234EC0EF' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2F2F2F; --ink-74:rgba(47,47,47,.74); --ink-56:rgba(47,47,47,.60);
+  --paper:#ffffff; --ice:#F2F2F2; --surface:#ffffff;
+  --navy:#562C80; --deep:#310B48; --abyss:#1D0A2C;
+  --cyan:#4EC0EF; --act:#562C80; --act-deep:#310B48; --plum:#7A5C9F;
+  --deep-ink:#F4EEFC; --deep-ink-70:rgba(244,238,252,.78);
+  --hi:#9C1964; --hi-bg:#FBEAF1; --med:#E1AF5D; --med-bg:#FCF3E1; --ok:#00A683; --ok-bg:#E3F5F0; --tag-blue:#0168B0; --tag-blue-bg:#E5F1F8;
+  --radius:999px; --container:1180px;
+  --ease:cubic-bezier(0.625,0.05,0,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Open Sans",-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--navy);color:#fff}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 24px}
+.disp{font-family:"Fraunces",serif;font-weight:600;letter-spacing:-0.01em;line-height:1.08}
+.t-hero{font-size:clamp(2.4rem,5vw,3.8rem);font-weight:600;letter-spacing:-0.018em}
+.t-display{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+.t-lead{font-size:clamp(1.06rem,1.5vw,1.24rem);color:var(--ink-74);line-height:1.55}
+.t-eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--act)}
+.skip-link{position:absolute;left:1rem;top:-4rem;z-index:200;background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:6px;transition:top .2s;text-decoration:none;font-weight:600}
+.skip-link:focus{top:1rem}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px;border-radius:2px}
+.hero :focus-visible,.deep-band :focus-visible,.cyan-band :focus-visible,footer :focus-visible{outline-color:var(--cyan)}
+.concept-note{background:var(--abyss);color:var(--deep-ink-70);text-align:center;font-size:.8rem;padding:.45rem 1rem}
+.concept-note a{color:var(--deep-ink)}
+.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid rgba(47,47,47,.1)}
+.nav-inner{display:flex;align-items:center;gap:1.5rem;height:72px;max-width:var(--container);margin:0 auto;padding:0 24px}
+.brand{display:flex;align-items:center;text-decoration:none;margin-right:auto}
+.brand img{display:block;height:40px;width:auto}
+.nav-links{display:flex;gap:1.3rem;list-style:none}
+.nav-links>li{display:flex;align-items:center}
+.nav-links a{color:var(--ink-74);text-decoration:none;font-size:.93rem;font-weight:600;transition:color .2s}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--ink)}
+.nav-links>li>a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--act)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:var(--radius);text-decoration:none;font-weight:700;border:none;cursor:pointer;font-family:"Open Sans",sans-serif;transition:transform .18s var(--ease),background .25s,color .25s;white-space:nowrap}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--navy);color:#fff;padding:.7rem 1.5rem;font-size:.94rem}
+.btn-primary:hover{background:var(--act-deep)}
+.btn-lg{padding:.95rem 2rem;font-size:1.02rem}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:.5rem}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;transition:.3s var(--ease)}
+section{scroll-margin-top:88px}
+.pad{padding:6rem 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:2.8rem}
+.sec-head .t-lead{max-width:32em}
+.demo-note{display:inline-block;background:var(--ice);border-radius:8px;padding:.5rem .9rem;font-size:.8rem;color:var(--ink-56);margin-top:1.2rem}
+
+/* hero */
+.hero{background:var(--deep);color:#fff;padding:6.5rem 0 4.5rem}
+.hero .t-eyebrow{color:var(--cyan)}
+.hero h1{color:#fff;max-width:16ch;margin:.9rem 0 1.4rem}
+.hero p{color:rgba(244,238,252,.9);max-width:42em;font-size:clamp(1.02rem,1.4vw,1.18rem)}
+
+/* summary strip */
+.proof{border-top:1px solid rgba(47,47,47,.12);border-bottom:1px solid rgba(47,47,47,.12);background:var(--ice)}
+.proof-inner{display:grid;grid-template-columns:repeat(5,1fr);gap:1.6rem;padding:2.1rem 24px;max-width:var(--container);margin:0 auto}
+.proof b{font-family:"Fraunces",serif;font-size:1.9rem;font-weight:600;display:block;line-height:1.05}
+.proof span{font-size:.83rem;color:var(--ink-56)}
+
+/* criterion rows */
+.crit-row{display:grid;grid-template-columns:230px 1fr;gap:1.8rem;padding:2.1rem 0 2.1rem 1.4rem;border-top:1px solid rgba(47,47,47,.12);border-left:4px solid transparent}
+.crit-row:last-child{border-bottom:1px solid rgba(47,47,47,.12)}
+.crit-row .ref{display:flex;flex-direction:column;gap:.35rem}
+.crit-row .ref b{font-family:"Fraunces",serif;font-size:1.5rem;font-weight:600;color:var(--ink);line-height:1.1}
+.crit-row .ref span{font-size:.82rem;color:var(--ink-56);line-height:1.4}
+.crit-row h3{font-family:"Fraunces",serif;font-weight:600;font-size:1.2rem;line-height:1.25;margin-bottom:.5rem}
+.crit-row p{font-size:.95rem;color:var(--ink-74)}
+
+/* who we are */
+.who{display:grid;grid-template-columns:1.4fr 1fr;gap:3.5rem;align-items:start}
+.who .t-display{margin:.9rem 0 1.2rem}
+.who p+p{margin-top:1rem}
+.who a{color:var(--cyan)}
+.facts{border-top:1px solid rgba(244,238,252,.16);margin-top:.4rem}
+.facts>div{display:flex;justify-content:space-between;gap:1.5rem;padding:.85rem 0;border-bottom:1px solid rgba(244,238,252,.16);font-size:.93rem}
+.facts dt{color:var(--deep-ink-70)}
+.facts dd{color:#fff;text-align:right;font-weight:600}
+.facts dd a{color:var(--cyan);text-decoration:none}
+.facts dd a:hover{text-decoration:underline}
+
+.deep-band{background:var(--deep);color:var(--deep-ink)}
+.deep-band .t-eyebrow{color:var(--cyan)}
+.deep-band h2,.deep-band h3{color:#fff}
+.deep-band p{color:var(--deep-ink-70)}
+.cyan-band{background:var(--navy);color:#fff;text-align:center}
+.cyan-band h2{color:#fff;max-width:26ch;margin:0 auto}
+.cyan-band p{color:rgba(255,255,255,.9);max-width:36em;margin:1.2rem auto 0}
+.cyan-band .btn{background:var(--cyan);color:var(--deep);margin-top:2rem}
+.cyan-band .btn:hover{background:#7cd3f2}
+
+footer{background:var(--abyss);color:var(--deep-ink-70);padding:3.6rem 0 2.6rem;font-size:.92rem}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;max-width:var(--container);margin:0 auto;padding:0 24px}
+footer h4{color:#fff;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.9rem}
+footer a{color:var(--deep-ink-70)}
+footer a:hover{color:#fff}
+footer ul{list-style:none;display:grid;gap:.5rem}
+.foot-legal{max-width:var(--container);margin:2.6rem auto 0;padding:1.4rem 24px 0;border-top:1px solid rgba(244,238,252,.14);font-size:.8rem;color:rgba(244,238,252,.55)}
+.foot-legal a{color:rgba(244,238,252,.7)}
+
+.motion .rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.motion .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.rv{opacity:1 !important;transform:none !important}}
+
+@media (max-width:960px){
+  .crit-row{grid-template-columns:1fr;gap:.7rem;padding-left:1.1rem}
+  .who{grid-template-columns:1fr}
+  .proof-inner{grid-template-columns:repeat(3,1fr)}
+  footer .cols{grid-template-columns:1fr 1fr}
+  .nav-links{position:fixed;inset:72px 0 auto 0;background:var(--paper);flex-direction:column;gap:0;padding:.6rem 0 1rem;border-bottom:1px solid rgba(47,47,47,.12);transform:translateY(-120vh);transition:transform .35s var(--ease);z-index:99}
+  .nav-links.open{transform:none}
+  .nav-links a{display:block;padding:.8rem 24px;font-size:1.05rem}
+  .nav-toggle{display:block}
+  .nav .btn-primary{display:none}
+}
+@media (max-width:560px){.pad{padding:4.2rem 0}.hero{padding:4.5rem 0 3.5rem}.proof-inner{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+<div class="concept-note">Concept non affilié préparé pour le marché de création du nouveau site de NEOMA Business School par Midnight Space. Ceci n'est pas le site officiel de NEOMA.</div>
+
+<nav class="nav" aria-label="Navigation principale">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="Accueil du concept NEOMA">
+      <img src="assets/neoma-logo.svg" alt="Logo NEOMA Business School" width="109" height="40">
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="programmes.html">Programmes</a></li>
+      <li><a href="campus.html">Campus</a></li>
+      <li><a href="approche.html" aria-current="page">Approche</a></li>
+      <li><a href="credits.html">Crédits</a></li>
+    </ul>
+    <a class="btn btn-primary" href="programmes.html">Voir la page Programmes</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="hero">
+  <div class="wrap">
+    <p class="t-eyebrow rv">L'offre derrière ce concept</p>
+    <h1 class="disp t-hero rv">La preuve avant la promesse.</h1>
+    <p class="rv">Cette maquette est l'annexe de travail de l'offre de Midnight Space pour le marché 2026-FCS-NBS-0014 (avis TED 492932-2026) : création du nouveau site internet de NEOMA Business School avec support technique. Le dossier se dépose exclusivement par voie électronique sur la plateforme marches-publics.info (AWS), avant le 17 août 2026 à 13h00, heure de Paris ; il doit être rédigé intégralement en français, la signature électronique n'étant pas exigée au dépôt. Cette page présente notre approche de livraison, critère par critère.</p>
+  </div>
+</header>
+
+<div class="proof" role="group" aria-label="Pondération des critères d'attribution, sur 100 points">
+  <div class="proof-inner">
+    <div class="rv"><b>40 pts</b><span>Prix</span></div>
+    <div class="rv"><b>20 pts</b><span>Qualité de la proposition fonctionnelle et technique</span></div>
+    <div class="rv"><b>20 pts</b><span>Maîtrise des technologies et moyens humains</span></div>
+    <div class="rv"><b>10 pts</b><span>Compréhension des besoins et méthodologie</span></div>
+    <div class="rv"><b>10 pts</b><span>Qualité RSE de l'offre</span></div>
+  </div>
+</div>
+
+<section class="pad" aria-labelledby="crit-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="t-eyebrow rv">Grille d'évaluation</p>
+        <h2 class="disp t-display rv" id="crit-h">Les cinq critères, un par un.</h2>
+      </div>
+      <p class="t-lead rv">L'ordre ci-dessous suit la logique de démonstration technique plutôt que la pondération officielle : les critères de valeur technique et de RSE ouvrent la page, le prix la referme, avec le rappel que son détail chiffré figure dans l'offre scellée.</p>
+    </div>
+
+    <div class="crit-row rv" style="border-left-color:var(--tag-blue)">
+      <div class="ref"><b>20 pts</b><span>Valeur technique : Qualité de la proposition fonctionnelle et technique</span></div>
+      <div>
+        <h3>Une maîtrise technique qui se voit, plutôt qu'elle ne se raconte.</h3>
+        <p>Cette maquette met la qualité fonctionnelle et technique à l'épreuve plutôt que de l'affirmer. La page Programmes intègre un outil de recherche de programmes fonctionnel, permettant de retrouver un cursus parmi l'ensemble du portefeuille de formations de l'école. Une couche de bascule linguistique français/anglais illustre, dans cette maquette, comment l'expérience bilingue pourrait être unifiée (illustration). L'ensemble repose sur un système de conception unique et cohérent, décliné sur les cinq pages de la maquette (Accueil, Programmes, Campus, Approche, Crédits), construit à partir de la palette et de la typographie réellement observées sur neoma-bs.fr, y compris les cinq teintes secondaires que le site actuel utilise comme étiquettes de catégorie, reprises ici pour marquer chacun des cinq critères de cette page.</p>
+      </div>
+    </div>
+
+    <div class="crit-row rv" style="border-left-color:var(--hi)">
+      <div class="ref"><b>20 pts</b><span>Valeur technique : Maîtrise des technologies requises et adéquation des moyens humains affectés au projet</span></div>
+      <div>
+        <h3>Une équipe qui connaît déjà le socle technique de NEOMA.</h3>
+        <p>Le site actuel de NEOMA tourne sous Drupal 10, thème personnalisé « neoma » : nous l'avons vérifié directement dans les en-têtes du serveur et le générateur de la page, pas supposé. Midnight Space est un studio belge volontairement restreint, dirigé par son fondateur, Jordan Van Der Sloten : chaque livrable de ce dossier est conçu et produit par la personne qui signe l'offre, sans couche commerciale intermédiaire. Des outils modernes assistés par l'IA font partie de notre chaîne de production courante ; ils augmentent la vitesse et la rigueur d'une petite équipe senior, sans remplacer la relecture humaine. Nous travaillons depuis la Belgique, dans le même fuseau horaire que Reims, en français et en anglais.</p>
+      </div>
+    </div>
+
+    <div class="crit-row rv" style="border-left-color:var(--med)">
+      <div class="ref"><b>10 pts</b><span>Valeur technique : Compréhension des besoins et méthodologie</span></div>
+      <div>
+        <h3>Un calendrier de construction concret, puis un rythme de bons de commande.</h3>
+        <p>L'accord-cadre débute le 9 septembre 2026 pour une période initiale de 48 mois, reconductible jusqu'à 3 fois : ce n'est pas un délai de fabrication, c'est l'enveloppe pendant laquelle NEOMA déclenche des prestations par bons de commande, sans remise en concurrence, auprès d'un fournisseur unique. Notre méthode distingue clairement les deux temps. Après notification et un cadrage de 2 semaines (accès, contenus, cahier des charges), nous proposons un plan de construction du site principal en 10 à 12 semaines de conception et de développement, suivi de 2 semaines de recette et de bascule, soit environ 14 semaines avant mise en production. Les mois suivants, jusqu'au terme de l'accord-cadre, suivent un rythme de bons de commande pour les évolutions, le support technique et la maintenance, avec un point d'avancement écrit à chaque commande.</p>
+      </div>
+    </div>
+
+    <div class="crit-row rv" style="border-left-color:var(--ok)">
+      <div class="ref"><b>10 pts</b><span>Qualité RSE de l'offre : Proposition RSE faite dans le cadre du marché</span></div>
+      <div>
+        <h3>Sobriété numérique et accessibilité, dès la première ligne de code.</h3>
+        <p>L'avis prévoit des conditions d'exécution à caractère environnemental détaillées au cahier des charges, que nous n'avons pas encore obtenu ; notre proposition RSE s'appuiera sur ce document une fois disponible. Ce que nous pouvons démontrer dès maintenant, dans cette maquette : une éco-conception fondée sur la sobriété numérique (pages statiques en priorité, budgets de performance fixés et tenus, images compressées en WebP) ; une accessibilité visée au niveau WCAG 2.1 AA, dans un esprit de conformité RGAA ; une attention portée au RGPD dans les choix de mesure d'audience ; et une propriété durable du site par l'école, code, contenus et comptes appartenant à NEOMA dès le premier jour, sans dépendance technique envers un prestataire.</p>
+      </div>
+    </div>
+
+    <div class="crit-row rv" style="border-left-color:var(--navy)">
+      <div class="ref"><b>40 pts</b><span>Prix</span></div>
+      <div>
+        <h3>Une logique de prix transparente, le détail dans l'offre scellée.</h3>
+        <p>Le détail chiffré, le bordereau des prix unitaires (BPU), figure dans l'offre scellée déposée sur la plateforme marches-publics.info ; il n'est pas publié sur ce site de concept, en attente du dépôt réel. Le principe qui le sous-tend est simple : un taux journalier transparent, sans les frais de structure d'une agence, appliqué de façon identique à la construction initiale et à chaque bon de commande ultérieur. L'avis fixe un plafond de 290 000 € HT sur la durée totale de l'accord-cadre, en prix unitaires et forfaitaires, révisables, sans avance ni garantie financière, dans le respect du délai global de paiement applicable à l'acheteur.</p>
+      </div>
+    </div>
+
+    <p class="demo-note rv">Sources : avis TED 492932-2026, référence acheteur 2026-FCS-NBS-0014, et fiche de faits compilée le 1er août 2026. Le règlement de la consultation et le cahier des charges n'ont pas encore été obtenus au moment de la rédaction de cette page ; aucun élément qui en dépend n'est ici présenté comme un fait acquis.</p>
+  </div>
+</section>
+
+<section class="pad deep-band" aria-labelledby="who-h">
+  <div class="wrap">
+    <div class="who">
+      <div>
+        <p class="t-eyebrow rv">Qui nous sommes</p>
+        <h2 class="disp t-display rv" id="who-h">Un petit studio senior, sans détour.</h2>
+        <p class="rv">Midnight Space est un studio web belge dirigé par son fondateur, Jordan Van Der Sloten. Sa taille est un choix : chaque page de ce dossier, y compris celle-ci, est conçue, écrite et livrée par la personne qui signerait l'offre. Il n'y a pas de couche commerciale entre la promesse et le travail.</p>
+        <p class="rv">Nous n'avons pas quinze ans d'attestations de grands comptes à faire valoir. L'avis prévoit qu'à défaut d'attestations de clients, une déclaration du candidat suffit pour justifier les références ; c'est la voie que nous emprunterions, avec pour preuve directe cette maquette elle-même, construite à partir des seuls documents publics de la consultation.</p>
+        <p class="rv">Le détail chiffré de notre offre figure dans le dossier scellé déposé sur la plateforme ; il n'est pas publié ici.</p>
+      </div>
+      <dl class="facts rv">
+        <div><dt>Studio</dt><dd>Midnight Space, Belgique</dd></div>
+        <div><dt>Fondateur</dt><dd>Jordan Van Der Sloten</dd></div>
+        <div><dt>Site</dt><dd><a href="https://midnightspaceconsultancy.com" rel="noopener">midnightspaceconsultancy.com</a></dd></div>
+        <div><dt>Fuseau horaire</dt><dd>Identique à Reims</dd></div>
+        <div><dt>Langues de travail</dt><dd>Français, anglais</dd></div>
+        <div><dt>Tarification</dt><dd>Offre scellée, via la plateforme</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="pad cyan-band" aria-labelledby="cta-h">
+  <div class="wrap">
+    <h2 class="disp t-display rv" id="cta-h">L'outil de recherche de programmes, mis à l'épreuve.</h2>
+    <p class="rv">La page Programmes met en pratique le critère de qualité technique : un outil fonctionnel, construit avec les formations réellement au catalogue de NEOMA.</p>
+    <a class="btn btn-lg rv" href="programmes.html">Voir la page Programmes</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="cols">
+    <div>
+      <h4>NEOMA Business School · Concept</h4>
+      <p>Concept de refonte non affilié, préparé comme annexe de travail à l'offre de Midnight Space pour le marché 2026-FCS-NBS-0014 (avis TED 492932-2026), création du nouveau site internet de NEOMA Business School avec support technique. Contenu daté du 1er août 2026.</p>
+    </div>
+    <div>
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="programmes.html">Programmes</a></li>
+        <li><a href="campus.html">Campus</a></li>
+        <li><a href="approche.html">Approche</a></li>
+        <li><a href="credits.html">Crédits</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Midnight Space</h4>
+      <ul>
+        <li><a href="https://midnightspaceconsultancy.com" rel="noopener">midnightspaceconsultancy.com</a></li>
+        <li><a href="https://www.neoma-bs.fr/" rel="noopener">Site officiel de NEOMA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-legal">
+    <p>Images © NEOMA Business School, utilisées dans le cadre de ce concept non commercial avec mention de la source ; retirées immédiatement sur demande. Typographies : Open Sans (Google Fonts), utilisée sur le site actuel de NEOMA ; Fraunces (Google Fonts), choisie comme équivalent libre de la police propriétaire National réservée aux grands chiffres de l'école sur neoma-bs.fr. Concept, design et code © Midnight Space.</p>
+  </div>
+</footer>
+
+<script>
+const toggle=document.querySelector('.nav-toggle'),links=document.getElementById('nav-links');
+toggle.addEventListener('click',()=>{const o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');toggle.setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){links.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.focus();}});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous" defer></script>
+<script defer>
+window.addEventListener('DOMContentLoaded',()=>{
+if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  gsap.registerPlugin(ScrollTrigger);
+  document.documentElement.classList.add('motion');
+  setTimeout(()=>{if(!ScrollTrigger.getAll().length)document.querySelectorAll('.rv:not(.in)').forEach(el=>el.classList.add('in'));},3000);
+  document.querySelectorAll('.hero .rv').forEach((el,i)=>setTimeout(()=>el.classList.add('in'),180+i*90));
+  ScrollTrigger.batch('.rv:not(.hero .rv)',{start:'top 88%',once:true,onEnter:b=>b.forEach((el,i)=>setTimeout(()=>el.classList.add('in'),i*80))});
+}});
+</script>
+</body>
+</html>
